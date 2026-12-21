@@ -1,1 +1,118 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidex Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B1D14;--cream:#F6F1EA;--brown:#8A4B2A;--dark:#3B2415;--line:#D9CBB8;--sand:#E8B98A;--card:#FFFDF9;--muted:#5B4636;--green:#2F6B4F;--greenbg:#E3F0E8}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E1D6;font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:390px;height:100vh;max-height:844px;margin:auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(min-width:500px){#app{border-radius:34px;box-shadow:0 20px 60px rgba(43,29,20,.3);border:10px solid var(--ink);height:844px}}
+header{height:60px;flex:none;display:flex;align-items:center;gap:4px;padding:0 10px;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:19px;font-weight:800;color:var(--dark);flex:1}
+.back,.lang{min-width:44px;height:44px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--brown);cursor:pointer;font-size:15px}
+main{flex:1;overflow:auto;padding:16px 18px}
+footer{flex:none;padding:12px 18px;border-top:1px solid var(--line);background:var(--card)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:14px;border:0;background:var(--brown);color:var(--cream);font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--dark);border:2px solid var(--brown)}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible,.back:focus-visible,.lang:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.lab{font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 6px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:42px;padding:0 16px;border-radius:21px;border:2px solid var(--line);background:var(--card);color:var(--dark);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+input,select{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;font:inherit;font-size:16px;color:var(--ink)}
+.card{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer}
+.card.hi{border:2px solid var(--brown)}
+.sw{flex:none;width:68px;height:68px;border-radius:12px;border:2px dashed rgba(246,241,234,.55)}
+.tag{display:inline-block;background:var(--sand);color:var(--dark);font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px}
+.ok{display:inline-flex;align-items:center;gap:4px;background:var(--greenbg);color:var(--green);font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px}
+h2{margin:0 0 4px;font-size:21px;color:var(--dark)} .muted{color:var(--muted);font-size:14px;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin:10px 0}
+.kv{display:flex;justify-content:space-between;align-items:center;min-height:38px;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.kv b{color:var(--dark)}
+.bub{max-width:80%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;margin:8px 0}
+.me{background:var(--brown);color:var(--cream);margin-inline-end:auto}.they{background:var(--card);border:1px solid var(--line);margin-inline-start:auto}
+.offer{border:2px solid var(--brown);background:var(--card);border-radius:16px;padding:12px;max-width:85%;margin:8px 0}
+.step{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--muted)}
+.dot.done{background:var(--green);border-color:var(--green);color:#fff}.dot.now{border-color:var(--brown);color:var(--brown)}
+.home{display:grid;gap:12px;margin-top:10px}
+.big{display:block;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;font:inherit;color:inherit;cursor:pointer}
+.big b{display:block;font-size:19px;color:var(--brown);margin-bottom:4px}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.big:focus-visible{outline:3px solid var(--sand)}
+</style>
+</head>
+<body>
+<div id="app" role="application" aria-label="Hidex prototype"></div>
+<script>
+const D={
+en:{dir:"ltr",lang:"العربية",title:"Hidex",tagline:"Hides and leather, from slaughterhouse to tannery to buyer.",
+ s1:"Surplus leather",s1d:"List stock, match buyers, close the deal.",s2:"Raw hides",s2d:"Request a pickup. Hidex collects, grades, packs and delivers to tanneries.",
+ sample:"Prototype with sample data. No real companies, prices or accounts.",back:"Back",
+ newl:"Add surplus stock",type:"Leather type",cow:"Cow",buf:"Buffalo",goat:"Goat",tan:"Tanning",chrome:"Chrome",veg:"Vegetable",thick:"Thickness (mm)",area:"Area (sq ft)",color:"Color",price:"EGP / sq ft",brown:"Brown",publish:"Publish listing",
+ pub:"Listing published and verified",pubd:"Hidex alerted distributors who want this type.",match:"Smart match: 3 interested",m1:"Cairo distributor (sample)",m2:"Shoe factory (sample)",m3:"Bag workshop (sample)",m1d:"Wants cow 1.0-1.5 mm",m2d:"Wants chrome cow, brown",m3d:"Needs 300 sq ft or more",seebuy:"See it as a buyer",
+ find:"Find leather",q:"Cow chrome leather",res:"4 matches (sample data)",verified:"Verified",sqft:"sq ft",egp:"EGP",surplus:"Surplus",
+ det:"Listing details",qty:"Minimum order",loc:"Location",seller:"Tannery (sample)",rating:"Rating 4.8 (sample data)",offerbtn:"Send an offer",
+ chat:"Chat",chatabout:"About: cow chrome leather, brown",msg1:"Hello, I am interested in 400 sq ft.",offerl:"OFFER",offt:"400 sq ft x 90 EGP",total:"Total: 36,000 EGP",msg2:"The offer works for us. Pickup or shipping, your choice.",acc:"Seller accepted the offer",confirm:"Confirm the deal",
+ deal:"Complete the deal",ready:"Deal ready",choosepay:"Choose payment and pickup",pay1:"Secure payment in the app",pay1d:"Money is released after you receive the goods",pay2:"Pay on pickup",pay2d:"Pay the seller directly",pickup:"Pickup from the tannery",rate:"Rate the seller after pickup",paynow:"Confirm and pay",
+ done:"Deal complete",doned:"Both sides can now rate each other.",again:"Back to start",
+ h1:"Request hide pickup",animal:"Animal",count:"Number of hides",place:"Slaughterhouse (sample)",when:"Pickup time",today:"Today, evening",tom:"Tomorrow, morning",req:"Request pickup",
+ hs:"Hide batch status",batch:"Batch H-102 (sample)",st1:"Requested",st1d:"Pickup scheduled with the slaughterhouse.",st2:"Collected",st2d:"Hidex team collects the hides.",st3:"Graded and tagged",st3d:"Sorted by animal and quality, labelled.",st4:"Preserved and packed",st4d:"Salt-preserved and packed to the tannery's spec.",st5:"Delivered to tannery",st5d:"Tannery confirms receipt.",adv:"Next status (demo)",tview:"Tannery view",
+ tv:"Incoming batch",grade:"Grade",gradev:"A and B mix (sample)",hides:"Hides",pack:"Packaging check",pc1:"Salt-preserved",pc2:"Bundled per spec",pc3:"Batch label scanned",accept:"Accept delivery",
+ acc2:"Delivery accepted",acc2d:"The batch is recorded and the slaughterhouse is credited."},
+ar:{dir:"rtl",lang:"English",title:"هيدكس",tagline:"جلود خام وجلود جاهزة، من المجزر للمدبغة للمشتري.",
+ s1:"الجلد الفايض",s1d:"اعرض بضاعتك، وهنطابقها مع المشترين، واقفل الصفقة.",s2:"الجلود الخام",s2d:"اطلب استلام. هيدكس بيجمع ويصنّف ويعبّي ويوصّل للمدابغ.",
+ sample:"نموذج تجريبي ببيانات تجريبية. مفيش شركات أو أسعار أو حسابات حقيقية.",back:"رجوع",
+ newl:"إضافة بضاعة فايضة",type:"نوع الجلد",cow:"بقري",buf:"جاموسي",goat:"ماعز",tan:"الدباغة",chrome:"كروم",veg:"نباتي",thick:"السُمك (مم)",area:"المساحة (قدم²)",color:"اللون",price:"ج.م / قدم²",brown:"بني",publish:"انشر الإعلان",
+ pub:"الإعلان اتنشر واتوثّق",pubd:"هيدكس نبّه الموزعين المهتمين بالنوع ده.",match:"مطابقة ذكية: 3 مهتمين",m1:"موزّع في القاهرة (مثال)",m2:"مصنع أحذية (مثال)",m3:"ورشة شنط (مثال)",m1d:"عايز بقري 1.0 إلى 1.5 مم",m2d:"عايز بقري كروم بني",m3d:"محتاج 300 قدم² أو أكتر",seebuy:"شوفه كمشتري",
+ find:"دوّر على جلد",q:"جلد بقري كروم",res:"4 نتايج (بيانات تجريبية)",verified:"موثّق",sqft:"قدم²",egp:"ج.م",surplus:"فايض",
+ det:"تفاصيل الإعلان",qty:"أقل كمية",loc:"الموقع",seller:"مدبغة (مثال)",rating:"تقييم 4.8 (بيانات تجريبية)",offerbtn:"ابعت عرض",
+ chat:"محادثة",chatabout:"بخصوص: جلد بقري كروم بني",msg1:"السلام عليكم، مهتم بكمية 400 قدم².",offerl:"عرض سعر",offt:"400 قدم² × 90 ج.م",total:"الإجمالي: 36,000 ج.م",msg2:"العرض مناسب. تستلم أو نشحنلك، زي ما تحب.",acc:"البائع قبل العرض",confirm:"أكّد الصفقة",
+ deal:"إتمام الصفقة",ready:"الصفقة جاهزة",choosepay:"اختار الدفع والاستلام",pay1:"دفع آمن عبر التطبيق",pay1d:"الفلوس بتتحوّل بعد ما تستلم",pay2:"دفع عند الاستلام",pay2d:"تدفع للبائع مباشرة",pickup:"الاستلام من المدبغة",rate:"قيّم البائع بعد الاستلام",paynow:"تأكيد ودفع",
+ done:"الصفقة تمّت",doned:"دلوقتي الطرفين يقدروا يقيّموا بعض.",again:"رجوع للبداية",
+ h1:"طلب استلام جلود",animal:"الحيوان",count:"عدد الجلود",place:"المجزر (مثال)",when:"ميعاد الاستلام",today:"النهارده، بالليل",tom:"بكرة، الصبح",req:"اطلب الاستلام",
+ hs:"حالة شحنة الجلود",batch:"الشحنة H-102 (مثال)",st1:"تم الطلب",st1d:"الاستلام اتحدد مع المجزر.",st2:"تم الجمع",st2d:"فريق هيدكس بيجمع الجلود.",st3:"تم التصنيف والترقيم",st3d:"مصنّفة حسب الحيوان والجودة وعليها ملصق.",st4:"تم الحفظ والتعبئة",st4d:"محفوظة بالملح ومعبّأة حسب مواصفات المدبغة.",st5:"وصلت المدبغة",st5d:"المدبغة أكدت الاستلام.",adv:"الحالة التالية (تجريبي)",tview:"شاشة المدبغة",
+ tv:"شحنة واصلة",grade:"الدرجة",gradev:"خليط A وB (مثال)",hides:"الجلود",pack:"فحص التعبئة",pc1:"محفوظة بالملح",pc2:"مربوطة حسب المواصفات",pc3:"ملصق الشحنة اتمسح",accept:"استلم الشحنة",
+ acc2:"تم استلام الشحنة",acc2d:"الشحنة اتسجلت والمجزر اتحاسب."}};
+let L="en",scr="home",st={cow:0,tan:0,h:1,step:1,pay:0,anim:0};
+const t=k=>D[L][k];
+const chk='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ok=()=>`<span class="ok">${chk}${t("verified")}</span>`;
+const chips=(arr,key)=>`<div class="chips">`+arr.map((a,i)=>`<button type="button" class="chip ${st[key]==i?"on":""}" aria-pressed="${st[key]==i}" data-chip="${key}:${i}">${t(a)}</button>`).join("")+`</div>`;
+const go=(s,l)=>`<button class="btn" data-go="${s}">${l}</button>`;
+const S={
+home:()=>({h:t("title"),body:`<h2>${t("tagline")}</h2><div class="home"><button class="big" data-go="new"><b>${t("s1")}</b><span class="muted">${t("s1d")}</span></button><button class="big" data-go="hreq"><b>${t("s2")}</b><span class="muted">${t("s2d")}</span></button></div><p class="note">${t("sample")}</p>`}),
+new:()=>({h:t("newl"),back:"home",body:`<span class="lab">${t("type")}</span>${chips(["cow","buf","goat"],"cow")}<span class="lab">${t("tan")}</span>${chips(["chrome","veg"],"tan")}<div class="row"><div><label class="lab" for="a">${t("thick")}</label><input id="a" value="1.2" inputmode="decimal"></div><div><label class="lab" for="b">${t("area")}</label><input id="b" value="850" inputmode="numeric"></div></div><div class="row"><div><label class="lab" for="c">${t("color")}</label><input id="c" value="${t("brown")}"></div><div><label class="lab" for="d">${t("price")}</label><input id="d" value="95" inputmode="numeric"></div></div>`,foot:go("pub",t("publish"))}),
+pub:()=>({h:t("pub"),back:"new",body:`<div style="text-align:center"><div style="width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;margin:6px auto;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>${t("pub")}</h2><p class="muted">${t("pubd")}</p></div><h2 style="font-size:18px;margin-top:14px">${t("match")}</h2>`+[["m1","m1d"],["m2","m2d"],["m3","m3d"]].map(a=>`<div class="card" style="cursor:default"><div style="flex:1"><b>${t(a[0])}</b><div class="muted">${t(a[1])}</div></div>${ok()}</div>`).join(""),foot:go("find",t("seebuy"))}),
+find:()=>({h:t("find"),back:"pub",body:`<label class="lab" for="q">${t("find")}</label><input id="q" value="${t("q")}"><p class="muted" style="margin:10px 0"><b>${t("res")}</b></p>`+[["#8A4B2A","1.2 mm","850","95",1],["#3B2415","1.4 mm","500","102",0],["#C08552","1.0 mm","1,200","88",0],["#5A301A","1.5 mm","300","110",0]].map(r=>`<button class="card ${r[4]?"hi":""}" data-go="${r[4]?"det":"det"}"><div class="sw" style="background:${r[0]}"></div><div style="flex:1"><b>${t("cow")} ${t("chrome")}</b><div class="muted">${r[1]} · ${r[2]} ${t("sqft")}</div><b style="color:var(--brown)">${r[3]} ${t("egp")}</b><div style="margin-top:4px"><span class="tag">${t("surplus")}</span> ${ok()}</div></div></button>`).join("")}),
+det:()=>({h:t("det"),back:"find",body:`<div class="sw" style="width:100%;height:130px;background:#8A4B2A;border-radius:16px"></div><div style="margin:10px 0 4px"><span class="tag">${t("surplus")}</span> ${ok()}</div><h2>${t("cow")} ${t("chrome")}</h2><div style="font-size:26px;font-weight:800;color:var(--brown)">95 <span class="muted">${t("price")}</span></div><div class="box"><div class="kv"><span>${t("type")}</span><b>${t("cow")}</b></div><div class="kv"><span>${t("tan")}</span><b>${t("chrome")}</b></div><div class="kv"><span>${t("thick")}</span><b>1.2</b></div><div class="kv"><span>${t("area")}</span><b>850</b></div><div class="kv"><span>${t("qty")}</span><b>100 ${t("sqft")}</b></div></div><div class="card" style="cursor:default"><div style="flex:1"><b>${t("seller")}</b><div class="muted">${t("rating")}</div></div>${ok()}</div>`,foot:go("chat",t("offerbtn"))}),
+chat:()=>({h:t("chat"),back:"det",body:`<div class="muted" style="text-align:center">${t("chatabout")}</div><div class="bub me">${t("msg1")}</div><div class="offer"><div style="font-size:13px;font-weight:700;color:var(--brown)">${t("offerl")}</div><b style="font-size:18px;color:var(--dark)">${t("offt")}</b><div class="muted">${t("total")}</div></div><div class="bub they">${t("msg2")}</div><div style="text-align:center"><span class="ok" style="font-size:14px;padding:6px 14px">${chk}${t("acc")}</span></div>`,foot:go("pay",t("confirm"))}),
+pay:()=>({h:t("deal"),back:"chat",body:`<h2>${t("ready")}</h2><p class="muted">${t("choosepay")}</p><div class="box"><div class="kv"><span>${t("area")}</span><b>400</b></div><div class="kv"><span>${t("price")}</span><b>90</b></div><div class="kv"><span>Total</span><b style="color:var(--brown)">36,000 ${t("egp")}</b></div><div class="kv"><span>${t("pickup")}</span><b></b></div></div>`+[["pay1","pay1d"],["pay2","pay2d"]].map((a,i)=>`<button class="card ${st.pay==i?"hi":""}" data-chip="pay:${i}"><div class="dot ${st.pay==i?"done":""}">${st.pay==i?chk:""}</div><div><b>${t(a[0])}</b><div class="muted">${t(a[1])}</div></div></button>`).join(""),foot:go("done",t("paynow"))}),
+done:()=>({h:t("done"),body:`<div style="text-align:center;padding-top:40px"><div style="width:80px;height:80px;border-radius:50%;background:var(--green);color:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>${t("done")}</h2><p class="muted">${t("doned")}</p></div>`,foot:go("home",t("again"))}),
+hreq:()=>({h:t("h1"),back:"home",body:`<span class="lab">${t("animal")}</span>${chips(["cow","buf"],"anim")}<div class="row"><div><label class="lab" for="n">${t("count")}</label><input id="n" value="40" inputmode="numeric"></div><div><label class="lab" for="w">${t("when")}</label><select id="w"><option>${t("today")}</option><option>${t("tom")}</option></select></div></div><label class="lab" for="p">${t("place")}</label><input id="p" value="${t("place")}">`,foot:go("hstat",t("req"))}),
+hstat:()=>{const n=["st1","st2","st3","st4","st5"];return{h:t("hs"),back:"hreq",body:`<h2 style="font-size:18px">${t("batch")}</h2><div style="margin-top:14px">`+n.map((k,i)=>{const c=i<st.step?"done":i==st.step?"now":"";return`<div class="step"><div class="dot ${c}">${c=="done"?chk:i+1}</div><div><b>${t(k)}</b><div class="muted">${t(k+"d")}</div></div></div>`}).join("")+`</div>`,foot:st.step<4?`<button class="btn" data-adv="1">${t("adv")}</button>`:go("tview",t("tview"))}},
+tview:()=>({h:t("tview"),back:"hstat",body:`<h2>${t("tv")}</h2><div class="box"><div class="kv"><span>${t("batch")}</span><b></b></div><div class="kv"><span>${t("hides")}</span><b>40</b></div><div class="kv"><span>${t("grade")}</span><b>${t("gradev")}</b></div></div><h2 style="font-size:18px;margin-top:14px">${t("pack")}</h2>`+["pc1","pc2","pc3"].map(k=>`<div class="card" style="cursor:default"><div class="dot done">${chk}</div><b>${t(k)}</b></div>`).join(""),foot:go("acc2",t("accept"))}),
+acc2:()=>({h:t("acc2"),body:`<div style="text-align:center;padding-top:40px"><div style="width:80px;height:80px;border-radius:50%;background:var(--green);color:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>${t("acc2")}</h2><p class="muted">${t("acc2d")}</p></div>`,foot:go("home",t("again"))})
+};
+function render(){
+ const v=S[scr](),a=document.getElementById("app");
+ document.documentElement.lang=L;document.documentElement.dir=D[L].dir;
+ const flip=D[L].dir=="rtl"?"transform:scaleX(-1)":"";
+ a.innerHTML=`<header>${v.back?`<button class="back" data-go="${v.back}" aria-label="${t("back")}"><svg width="24" height="24" viewBox="0 0 24 24" style="${flip}"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:`<span style="width:12px"></span>`}<h1>${v.h}</h1><button class="lang" data-lang="1">${t("lang")}</button></header><main>${v.body}</main>${v.foot?`<footer>${v.foot}</footer>`:""}`;
+ a.querySelector("main").scrollTop=0;
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){if(g.dataset.go=="hstat"&&scr=="hreq")st.step=1;scr=g.dataset.go;render();return}
+ const c=e.target.closest("[data-chip]");if(c){const[k,i]=c.dataset.chip.split(":");st[k]=+i;render();return}
+ if(e.target.closest("[data-adv]")){st.step=Math.min(4,st.step+1);render();return}
+ if(e.target.closest("[data-lang]")){L=L=="en"?"ar":"en";render()}
+});
+render();
+</script>
+</body>
+</html>
