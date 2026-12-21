@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Abd El-Aziz portfolio</title>
+<meta name="claude:search" content="Animated personal portfolio of a finance student and startup CFO in Cairo. Dark finance-terminal look with a live ticker tape, particle background, typing roles, count-up stats, an animated experience timeline, tilt cards for ventures, a skills marquee and contact buttons. Also known as a CV website or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a dark finance terminal. Ticker tape on top, big kinetic name, glowing amber-to-blue line chart, then ledger-style timeline and tilt cards. */
+:root{
+  --bg:#060b16; --bg2:#0b1426; --panel:#0e1830; --ink:#eaf0ff; --muted:#93a0bd;
+  --line:rgba(255,255,255,.1); --amber:#ffb020; --blue:#4d7cff; --up:#2ecf8f;
+  --display:'Syne','Trebuchet MS',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.grad{background:linear-gradient(100deg,var(--amber),#ff7a3d 45%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(77,124,255,.16),rgba(255,176,32,.06) 45%,transparent 70%);pointer-events:none;z-index:1;will-change:transform}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--amber),var(--blue));z-index:50}
+.rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+
+<style>
+.tape{position:relative;z-index:20;border-bottom:1px solid var(--line);background:rgba(6,11,22,.92);overflow:hidden;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.tape-track{display:inline-flex;gap:0;animation:tape 38s linear infinite;padding:9px 0}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape span{padding:0 26px;border-right:1px solid var(--line);color:var(--muted)}
+.tape b{color:var(--ink);font-weight:500;margin-right:8px}
+.tape i{font-style:normal;color:var(--up);margin-left:8px}
+@keyframes tape{to{transform:translateX(-50%)}}
+nav.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,11,22,.55);border-bottom:1px solid var(--line)}
+nav.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo em{font-style:normal;color:var(--amber)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{font-size:14px;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+</style>
+<div class="tape" aria-hidden="true">
+  <div class="tape-track" id="tape">
+    <span><b>GPA</b>3.3 / 4.0<i>▲</i></span>
+    <span><b>FATEEN</b>CFO<i>▲</i></span>
+    <span><b>SEKKA</b>PILOT 20 CARS<i>▲</i></span>
+    <span><b>HIDEX</b>TEAM OF 5<i>▲</i></span>
+    <span><b>AAST</b>B.FIN 2027<i>▲</i></span>
+    <span><b>EXCEL</b>STRONG<i>▲</i></span>
+    <span><b>CERTS</b>4 EARNED<i>▲</i></span>
+    <span><b>LOCATION</b>CAIRO, EG<i>▲</i></span>
+  </div>
+</div>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#top">A<em>.</em>AZIZ</a>
+    <div class="links">
+      <a href="#experience">Experience</a><a href="#ventures">Ventures</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;padding:72px 0 150px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:44px}}
+.role{font-family:var(--mono);font-size:14px;color:var(--amber);min-height:24px;display:flex;align-items:center;gap:10px}
+.role::before{content:"";width:34px;height:1px;background:var(--amber)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--amber);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1.name{font-size:clamp(46px,9vw,104px);font-weight:800;letter-spacing:-.025em;margin:18px 0 22px}
+h1.name .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ch{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{transform:translateY(110%) rotate(6deg);opacity:0}}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:56ch}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s;will-change:transform}
+.btn.solid{background:linear-gradient(100deg,var(--amber),#ff7a3d);color:#1a0f00;box-shadow:0 10px 36px -8px rgba(255,150,40,.55)}
+.btn.solid:hover{box-shadow:0 14px 44px -6px rgba(255,150,40,.8)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:var(--blue);box-shadow:0 0 0 4px rgba(77,124,255,.16)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(5px)}
+.photo-wrap{position:relative;justify-self:center;width:min(340px,78vw);aspect-ratio:1/1.12}
+.photo-wrap::before{content:"";position:absolute;inset:-4px;border-radius:34px;background:conic-gradient(from 0deg,var(--amber),var(--blue),#ff5c8a,var(--amber));animation:spin 7s linear infinite;filter:blur(1px)}
+.photo-wrap::after{content:"";position:absolute;inset:-36px;border-radius:50%;background:radial-gradient(circle,rgba(77,124,255,.28),transparent 66%);z-index:-1;animation:pulse 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+.photo{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:linear-gradient(160deg,#13213f,#0a1226);display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .mono-mark{font-family:var(--display);font-weight:800;font-size:110px;letter-spacing:-.04em}
+.chip{position:absolute;z-index:3;font-family:var(--mono);font-size:12px;padding:8px 13px;border-radius:999px;background:rgba(14,24,48,.88);border:1px solid var(--line);backdrop-filter:blur(8px);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chip b{color:var(--amber);font-weight:500}
+.chip.c1{left:-26px;top:12%}
+.chip.c2{right:-22px;top:34%;animation-delay:-1.6s}
+.chip.c3{left:-14px;bottom:10%;animation-delay:-3.1s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (max-width:520px){.chip.c1{left:-6px}.chip.c2{right:-6px}.chip.c3{left:-4px}}
+.chart{position:absolute;left:0;right:0;bottom:0;height:170px;z-index:1;pointer-events:none}
+.chart svg{width:100%;height:100%;display:block}
+.chart .ln{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s .5s ease-out forwards;filter:drop-shadow(0 0 8px rgba(255,176,32,.6))}
+.chart .ar{fill:url(#ag);opacity:0;animation:fadein 1.6s 2s forwards}
+.chart .dot{fill:var(--amber);opacity:0;animation:fadein .4s 3.5s forwards,ping 2s 3.5s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes ping{50%{r:9}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="role"><span id="typed"></span><span class="caret"></span></p>
+      <h1 class="name" aria-label="Ahmed Abd El-Aziz">
+        <span class="ln" data-split>Ahmed</span>
+        <span class="ln grad-line" data-split data-grad>Abd El-Aziz</span>
+      </h1>
+      <p class="lead">Finance student at AAST and <b>CFO at Fateen</b>. I turn ingredient costs, budgets and raw statements into pricing and planning decisions, aiming at corporate finance, banking, audit and financial analysis.</p>
+      <div class="cta">
+        <a class="btn solid mag" href="#contact">Let's talk <span class="arr">→</span></a>
+        <a class="btn ghost mag" href="#experience">See my work</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo">
+        <img id="me" alt="Ahmed Abd El-Aziz" hidden>
+        <span class="mono-mark grad" id="mono">AA</span>
+      </div>
+      <span class="chip c1"><b>▲</b> Cost accounting</span>
+      <span class="chip c2"><b>▲</b> CFO · Fateen</span>
+      <span class="chip c3"><b>▲</b> Pricing &amp; budgets</span>
+    </div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <svg viewBox="0 0 1200 170" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#4d7cff"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020" stop-opacity=".22"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path id="area" class="ar" d=""/>
+      <path id="line" class="ln" pathLength="1" d=""/>
+      <circle id="dot" class="dot" r="6" cx="0" cy="0"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.stats{padding:0 0 80px}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{padding:26px 22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(closest-side,rgba(77,124,255,.22),transparent);opacity:0;transition:opacity .4s}
+.stat:hover::after{opacity:1}
+.stat .n{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+</style>
+<section class="stats" aria-label="At a glance">
+  <div class="wrap">
+    <div class="stat rv"><div class="n grad"><span class="count" data-to="3.3" data-dec="1">3.3</span></div><div class="l">GPA out of 4.0</div></div>
+    <div class="stat rv"><div class="n grad"><span class="count" data-to="8">8</span></div><div class="l">Organizations worked with</div></div>
+    <div class="stat rv"><div class="n grad"><span class="count" data-to="3">3</span></div><div class="l">Ventures I help run</div></div>
+    <div class="stat rv"><div class="n grad"><span class="count" data-to="4">4</span></div><div class="l">Finance certifications</div></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:84px 0;position:relative}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.sec h2{font-size:clamp(34px,5.5vw,60px);font-weight:800;letter-spacing:-.02em;margin-bottom:48px}
+.tl{position:relative;padding-left:46px}
+.tl-rail{position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:11px;top:6px;width:2px;height:0;background:linear-gradient(var(--amber),var(--blue));box-shadow:0 0 14px var(--amber)}
+.job{position:relative;margin-bottom:22px;padding:24px 26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:border-color .3s,transform .3s}
+.job:hover{border-color:rgba(255,176,32,.5);transform:translateX(6px)}
+.job::before{content:"";position:absolute;left:-42px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);box-shadow:0 0 0 0 rgba(255,176,32,.5);animation:node 2.6s infinite}
+@keyframes node{70%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+.job .r{font-family:var(--mono);font-size:12.5px;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+.job h3{font-size:clamp(21px,3vw,28px);margin:8px 0 10px;letter-spacing:-.01em}
+.job ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.job li+li{margin-top:7px}
+.job p{color:var(--muted)}
+.job.big{border-color:rgba(255,176,32,.35)}
+</style>
+<section class="sec" id="experience">
+  <div class="wrap">
+    <p class="eyebrow rv">01 / Experience</p>
+    <h2 class="rv">Where I've put <span class="grad">numbers to work</span></h2>
+    <div class="tl" id="tl">
+      <div class="tl-rail"></div><div class="tl-fill" id="tlfill"></div>
+      <article class="job big rv">
+        <span class="r">Cost accounting &amp; pricing</span>
+        <h3>Smash Zone · 3ala El Seekh · Koftareeka · Crepiano</h3>
+        <ul>
+          <li>Prepared product cost calculations and supported pricing decisions across food and beverage operations.</li>
+          <li>Analyzed ingredient costs, contribution margins and profitability to support pricing strategy.</li>
+          <li>Organized financial and operational data in Excel for management decisions.</li>
+        </ul>
+      </article>
+      <article class="job big rv">
+        <span class="r">CFO · Finance &amp; business</span>
+        <h3>Fateen</h3>
+        <ul>
+          <li>Support financial and business operations, budgeting workflows and analysis at a company that builds offline Arabic business software.</li>
+          <li>Prepare startup operating budgets and income projections for Fateen ventures.</li>
+          <li>Use financial and business data to support planning and decisions.</li>
+        </ul>
+      </article>
+      <article class="job rv">
+        <span class="r">Accounting trainee</span>
+        <h3>Egyptian German Co. for Textile Industries</h3>
+        <p>Practical exposure to accounting processes and finance operations.</p>
+      </article>
+      <article class="job rv">
+        <span class="r">Business trainee</span>
+        <h3>Horus Food &amp; Beverage</h3>
+        <p>Exposure to operational processes and business activities in food and beverage.</p>
+      </article>
+      <article class="job rv">
+        <span class="r">Marketing trainee</span>
+        <h3>Arab Academy for Science, Technology &amp; Maritime Transport</h3>
+        <p>Supported marketing activities and student engagement initiatives.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;perspective:1100px}
+.vc{position:relative;padding:28px 24px 24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#0f1a33,#0a1226);display:flex;flex-direction:column;gap:12px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,border-color .3s;transform-style:preserve-3d;overflow:hidden}
+.vc::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,176,32,.2),transparent 60%);opacity:0;transition:opacity .3s}
+.vc:hover{border-color:rgba(255,176,32,.5)}
+.vc:hover::before{opacity:1}
+.vc>*{position:relative}
+.vc .tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.vc h3{font-size:30px;letter-spacing:-.01em}
+.vc p{color:var(--muted);font-size:15px}
+.vc .me{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);color:var(--ink);font-size:14px}
+.vc .me b{color:var(--amber);font-weight:600}
+</style>
+<section class="sec" id="ventures">
+  <div class="wrap">
+    <p class="eyebrow rv">02 / Ventures &amp; projects</p>
+    <h2 class="rv">Things I'm <span class="grad">building</span></h2>
+    <div class="vgrid">
+      <article class="vc tilt rv">
+        <span class="tag">Company</span><h3>Fateen</h3>
+        <p>Offline Arabic business software for Egyptian businesses: an ERP, point-of-sale systems for restaurants and cafés, and systems for gyms, retail and wholesale. It also runs training courses and plans to expand across the Arab world with SaaS services.</p>
+        <p class="me"><b>My part:</b> finance, budgeting and pricing as CFO.</p>
+      </article>
+      <article class="vc tilt rv">
+        <span class="tag">Startup</span><h3>Sekka</h3>
+        <p>A smart ride-hailing app for Aswan, built by the Fateen team. The hardware pilot runs on 20 cars before any wider rollout.</p>
+        <p class="me"><b>My part:</b> startup budget and income sheets.</p>
+      </article>
+      <article class="vc tilt rv">
+        <span class="tag">University startup</span><h3>Hidex</h3>
+        <p>A B2B mobile app where leather suppliers sell unsold surplus stock to distributors with traffic for that leather type. Presented with a team of five, with a Business Model Canvas.</p>
+        <p class="me"><b>My part:</b> business model and financial case.</p>
+      </article>
+      <article class="vc tilt rv">
+        <span class="tag">Coursework</span><h3>EGX food sector</h3>
+        <p>Financial statement analysis of listed Egyptian food companies for 2021 to 2025. Five were selected: two at the top, two at the bottom and one near the average.</p>
+        <p class="me"><b>My part:</b> ratio and statement analysis.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{overflow:hidden;margin:0 -20px 14px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 34s linear infinite}
+.mq.rev .mq-track{animation-direction:reverse;animation-duration:42s}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq span{padding:12px 24px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font-weight:600;white-space:nowrap;font-size:16px}
+.mq span.hot{border-color:rgba(255,176,32,.5);color:var(--amber)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.cred{padding:20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.035);display:flex;gap:14px;align-items:flex-start;transition:transform .3s,border-color .3s}
+.cred:hover{transform:translateY(-6px);border-color:rgba(77,124,255,.6)}
+.cred .ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--blue));color:#07101f;font-weight:800;font-size:15px}
+.cred p{font-weight:600;font-size:15px;line-height:1.4}
+.langs{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;font-family:var(--mono);font-size:13.5px;color:var(--muted)}
+.langs span{padding:8px 14px;border:1px dashed var(--line);border-radius:10px}
+.langs b{color:var(--ink);font-weight:500}
+</style>
+<section class="sec" id="skills">
+  <div class="wrap">
+    <p class="eyebrow rv">03 / Skills &amp; credentials</p>
+    <h2 class="rv">The <span class="grad">toolkit</span></h2>
+    <div class="mq rv"><div class="mq-track" id="mq1"></div></div>
+    <div class="mq rev rv"><div class="mq-track" id="mq2"></div></div>
+    <div class="creds">
+      <div class="cred rv"><span class="ic">✓</span><p>Financial Accounting Fundamentals</p></div>
+      <div class="cred rv"><span class="ic">✓</span><p>Cost Accounting &amp; Decision Making</p></div>
+      <div class="cred rv"><span class="ic">✓</span><p>Excel for Finance &amp; Accounting</p></div>
+      <div class="cred rv"><span class="ic">✓</span><p>Managerial Accounting Essentials</p></div>
+    </div>
+    <div class="langs rv"><span><b>Arabic</b> native</span><span><b>English</b> professional working proficiency</span></div>
+  </div>
+</section>
+
+<style>
+.contact{padding:90px 0 60px}
+.cbox{position:relative;border-radius:32px;padding:clamp(30px,6vw,64px);border:1px solid var(--line);background:linear-gradient(135deg,#0f1a33,#0a1226);overflow:hidden;text-align:center}
+.cbox::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,176,32,.22) 80%,transparent 90%);animation:spin 9s linear infinite}
+.cbox::after{content:"";position:absolute;inset:2px;border-radius:30px;background:linear-gradient(135deg,#0f1a33,#0a1226)}
+.cbox>*{position:relative;z-index:1}
+.cbox h2{font-size:clamp(34px,6.5vw,72px);margin-bottom:16px}
+.cbox .sub{color:var(--muted);max-width:52ch;margin:0 auto 34px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;text-align:left}
+.ci{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);overflow-wrap:anywhere}
+.ci .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ci .v{font-weight:600}
+.ci a.v{text-decoration:none}
+.ci a.v:hover{color:var(--amber)}
+.cp{align-self:flex-start;margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--amber);background:transparent;border:1px solid rgba(255,176,32,.4);border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .2s}
+.cp:hover{background:rgba(255,176,32,.12)}
+footer{padding:26px 0 40px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);position:relative;z-index:2}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox rv">
+      <p class="eyebrow">04 / Contact</p>
+      <h2>Let's make the <span class="grad">numbers count</span></h2>
+      <p class="sub">Open to internships and entry-level roles in corporate finance, banking, audit and financial analysis in Cairo.</p>
+      <div class="cl">
+        <div class="ci"><span class="k">Email</span><a class="v" href="mailto:Ahmedmahmoud332999@gmail.com">Ahmedmahmoud332999@gmail.com</a><button class="cp" type="button" data-copy="Ahmedmahmoud332999@gmail.com">Copy</button></div>
+        <div class="ci"><span class="k">Phone</span><a class="v" href="tel:+201000882481">+20 100 088 2481</a><button class="cp" type="button" data-copy="+20 100 088 2481">Copy</button></div>
+        <div class="ci"><span class="k">LinkedIn</span><a class="v" href="https://linkedin.com/in/ahmed-abdelaziz-300357278">linkedin.com/in/ahmed-abdelaziz-300357278</a><button class="cp" type="button" data-copy="https://linkedin.com/in/ahmed-abdelaziz-300357278">Copy</button></div>
+        <div class="ci"><span class="k">Location</span><span class="v">Cairo, Egypt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Ahmed Abd El-Aziz · ahmed-aziz.fateen1.me</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ticker and marquee: duplicate content for a seamless loop */
+  var tape=$('#tape');tape.innerHTML+=tape.innerHTML;
+  var s1=['Financial analysis','Cost accounting','Pricing analysis','Budgeting','Profitability analysis','Contribution margin','Excel for finance'];
+  var s2=['Microsoft Excel','Word','PowerPoint','Analytical thinking','Problem solving','Communication','Attention to detail'];
+  function fill(id,arr,hot){var h='';for(var k=0;k<2;k++)arr.forEach(function(t,i){h+='<span'+(hot&&i%3===0?' class="hot"':'')+'>'+t+'</span>'});$(id).innerHTML=h}
+  fill('#mq1',s1,true);fill('#mq2',s2,false);
+
+  /* kinetic name */
+  $$('[data-split]').forEach(function(el,li){
+    var t=el.textContent;el.textContent='';
+    if(el.hasAttribute('data-grad'))el.classList.add('grad');
+    for(var i=0;i<t.length;i++){
+      var c=t[i],s=document.createElement('span');
+      s.className='ch';s.textContent=c===' '?'\u00a0':c;
+      s.style.animationDelay=(0.15+li*0.35+i*0.045)+'s';
+      el.appendChild(s);
+    }
+  });
+
+  /* typed roles */
+  var roles=['Finance student at AAST','CFO at Fateen','Cost accounting & pricing','Budgeting & financial analysis'];
+  var tEl=$('#typed');
+  if(reduce){tEl.textContent=roles[0]}else{
+    var ri=0,ci=0,del=false;
+    (function tick(){
+      var w=roles[ri];
+      ci+=del?-1:1;tEl.textContent=w.slice(0,ci);
+      var d=del?32:70;
+      if(!del&&ci===w.length){del=true;d=1500}
+      else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=350}
+      setTimeout(tick,d);
+    })();
+  }
+
+  /* hero chart: seeded upward random walk */
+  (function(){
+    var W=1200,H=170,n=48,seed=7;
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    var pts=[],y=H*0.82;
+    for(var i=0;i<=n;i++){
+      var x=i/n*W;
+      y+= (rnd()-0.56)*22;
+      var floor=H*0.14+(1-i/n)*H*0.0;
+      y=Math.max(floor,Math.min(H*0.92,y-1.4));
+      pts.push([x,y]);
+    }
+    var d='M'+pts[0][0]+','+pts[0][1];
+    for(var j=1;j<pts.length;j++){
+      var p=pts[j-1],q=pts[j],cx=(p[0]+q[0])/2;
+      d+=' C'+cx+','+p[1]+' '+cx+','+q[1]+' '+q[0]+','+q[1];
+    }
+    $('#line').setAttribute('d',d);
+    $('#area').setAttribute('d',d+' L'+W+','+H+' L0,'+H+' Z');
+    var last=pts[pts.length-1];
+    var dot=$('#dot');dot.setAttribute('cx',last[0]-6);dot.setAttribute('cy',last[1]);
+  })();
+
+  /* photo: if an image source is set, show it and hide the monogram */
+  var me=$('#me');
+  if(me.getAttribute('src')){me.hidden=false;$('#mono').hidden=true}
+
+  /* count-up */
+  function countUp(el){
+    var to=parseFloat(el.getAttribute('data-to')),dec=parseInt(el.getAttribute('data-dec')||'0',10);
+    if(reduce){el.textContent=to.toFixed(dec);return}
+    var t0=null,dur=1600;
+    function step(t){
+      if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=(to*e).toFixed(dec);
+      if(p<1)requestAnimationFrame(step);else el.textContent=to.toFixed(dec);
+    }
+    el.textContent=(0).toFixed(dec);requestAnimationFrame(step);
+  }
+
+  /* reveal on scroll; anything below the fold starts hidden, a timer guarantees it shows */
+  var vh=innerHeight,rv=$$('.rv');
+  rv.forEach(function(e){if(e.getBoundingClientRect().top>vh*0.92)e.classList.add('pre')});
+  var counted=false;
+  function runCounts(){if(counted)return;counted=true;$$('.count').forEach(countUp)}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.remove('pre');
+          if(en.target.classList.contains('stat'))runCounts();
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:0.12});
+    rv.forEach(function(e){io.observe(e)});
+  }else{runCounts()}
+  setTimeout(function(){rv.forEach(function(e){e.classList.remove('pre')});runCounts()},6000);
+
+  /* scroll progress and timeline fill */
+  var bar=$('#bar'),tl=$('#tl'),fillEl=$('#tlfill');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    var r=tl.getBoundingClientRect(),total=r.height-12;
+    var p=Math.max(0,Math.min(1,(innerHeight*0.62-r.top)/total));
+    fillEl.style.height=(p*total)+'px';
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  /* glow that follows the pointer */
+  var glow=$('#glow'),gx=innerWidth/2,gy=innerHeight/3,tx=gx,ty=gy;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY},{passive:true});
+  (function loop(){gx+=(tx-gx)*0.12;gy+=(ty-gy)*0.12;glow.style.transform='translate('+gx+'px,'+gy+'px)';if(!reduce)requestAnimationFrame(loop)})();
+  if(reduce)glow.style.transform='translate('+gx+'px,'+gy+'px)';
+
+  /* tilt cards with spotlight */
+  $$('.tilt').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
+      if(!reduce){c.style.setProperty('--ry',((px-.5)*12)+'deg');c.style.setProperty('--rx',((.5-py)*10)+'deg')}
+    });
+    c.addEventListener('pointerleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+  });
+
+  /* magnetic buttons */
+  if(!reduce)$$('.mag').forEach(function(b){
+    b.addEventListener('pointermove',function(e){
+      var r=b.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+      b.style.transform='translate('+x*0.22+'px,'+y*0.3+'px)';
+    });
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+
+  /* copy buttons */
+  $$('.cp').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.getAttribute('data-copy'),old=b.textContent;
+      function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=old},1400)}
+      try{navigator.clipboard.writeText(txt).then(ok,function(){b.textContent='Select text above'})}catch(e){b.textContent='Select text above'}
+    });
+  });
+
+  /* particle network background */
+  var cv=$('#bg'),cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,P=[],mx=-999,my=-999;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,W*H/16000));P=[];
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.5,a:Math.random()<.18})}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle=p.a?'rgba(255,176,32,.85)':'rgba(140,170,255,.55)';cx.fill();
+      for(var j=i+1;j<P.length;j++){
+        var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<16000){cx.strokeStyle='rgba(120,150,255,'+(0.16*(1-d/16000))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}
+      }
+      var mdx=p.x-mx,mdy=p.y-my,md=mdx*mdx+mdy*mdy;
+      if(md<22000){cx.strokeStyle='rgba(255,176,32,'+(0.35*(1-md/22000))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke()}
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
