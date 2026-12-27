@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#b3123b">
+<title>إلى مريم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath fill='%23b3123b' d='M0 9C-14 0-9-10-4-9-1.500-9 0-6 0-5 0-6 1.500-9 4-9 9-10 14 0 0 9Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Ruqaa;font-weight:400;src:url(aref-ruqaa-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ruqaa;font-weight:700;src:url(aref-ruqaa-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Messiri;font-weight:400;src:url(el-messiri-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Messiri;font-weight:600;src:url(el-messiri-arabic-600-normal.woff2) format("woff2")}
+:root{--rose:#f6b9c6;--blush:#fde7eb;--red:#b3123b;--wine:#5e0a24;--petal:#e8456b}
+*{box-sizing:border-box;margin:0}
+html{background:var(--rose)}
+body{font:400 1.25rem/1.9 Messiri,Tahoma,sans-serif;color:var(--wine);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.shut{overflow:hidden;height:100svh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:8px}
+section{position:relative;padding:6rem 1.5rem;text-align:center}
+h1,h2{font-family:Ruqaa,serif;font-weight:700}
+h2{font-size:clamp(2.1rem,8vw,3.8rem);line-height:1.55;text-wrap:balance}
+p{max-width:32ch;margin-inline:auto;text-wrap:pretty}
+
+/* الظرف */
+#cover{position:fixed;inset:0;z-index:20;perspective:1600px;overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.25,1) .75s,visibility 0s 1.9s}
+#cover .back{position:absolute;inset:0;background:var(--red)}
+#cover .fold{position:absolute;inset:0;background:#a20e34;clip-path:polygon(0 0,50% 52%,0 100%)}
+#cover .fold.r{clip-path:polygon(100% 0,50% 52%,100% 100%)}
+#cover .flapwrap{position:absolute;inset:0;filter:drop-shadow(0 6px 14px #5e0a2488)}
+#cover .flap{position:absolute;inset:0 0 auto;height:56%;background:#c81a47;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+#seal{position:absolute;left:50%;top:56%;width:8.5rem;height:8.5rem;translate:-50% -50%;color:var(--blush);transition:transform .35s,opacity .35s;animation:beat 1.5s infinite}
+#seal svg{width:100%;height:100%;display:block;overflow:visible}
+#to{position:absolute;inset:auto 0 6%;text-align:center;color:var(--blush)}
+#to b{font:700 clamp(3rem,13vw,5rem)/1.5 Ruqaa,serif;display:block;margin-bottom:1.2rem}
+.open#cover{transform:translateY(100%);visibility:hidden}
+.open .flap{transform:rotateX(180deg)}
+.open #seal{transform:scale(1.7);opacity:0}
+@keyframes beat{0%,30%,100%{scale:1}10%{scale:1.09}20%{scale:1.02}}
+
+#hero{min-height:100svh;display:grid;place-content:center;background:var(--rose);overflow:hidden}
+#hero h1{font-size:clamp(8rem,42vw,23rem);line-height:1.25;color:var(--red)}
+#hero p{font-size:clamp(1.4rem,5.5vw,2.1rem);font-weight:600;line-height:1.6;margin-top:1.6rem}
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:21;pointer-events:none}
+
+#since{background:var(--red);color:var(--blush)}
+#days{font:700 clamp(6.5rem,34vw,15rem)/1.2 Ruqaa,serif;display:block}
+#unit{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:600;line-height:1.5}
+#secs{font-variant-numeric:tabular-nums;margin-top:1.2rem}
+
+#song{background:var(--red);color:var(--blush);padding-top:0}
+#song .frame{width:min(100%,30rem);aspect-ratio:16/9;margin:1.4rem auto 0;border-radius:14px;overflow:hidden;background:var(--wine)}
+#song iframe{width:100%;height:100%;border:0;display:block}
+#song a{color:inherit}
+
+#map{background:var(--blush)}
+#heart{width:min(100%,34rem);height:auto;display:block;margin:2rem auto 0;cursor:pointer;touch-action:manipulation;overflow:visible}
+#heart use{fill:var(--petal);transition:fill .25s}
+#heart use:nth-child(3n){fill:#d32a55}#heart use:nth-child(5n){fill:#f0768f}
+#heart use.next{fill:none;stroke:#e8456b;stroke-width:.9;opacity:.6}
+#heart use.on{fill:var(--wine)}
+#say{min-height:8.5rem;margin-top:1.4rem}
+#say b{font-weight:600;color:var(--red);display:block}
+#say span{font:400 1.75rem/1.7 Ruqaa,serif}
+.pill{background:var(--red);color:var(--blush);padding:.55rem 1.9rem;border-radius:99px;font-weight:600}
+
+#much{background:var(--rose);min-height:100svh;overflow:hidden;display:grid;place-content:center;justify-items:center;isolation:isolate}
+#flood{position:absolute;inset:0;z-index:-1;color:var(--red)}
+#flood svg,#hold svg{width:100%;height:100%;display:block}
+#hold{width:9rem;height:9rem;color:var(--blush);position:absolute;left:50%;top:50%;margin:-4.5rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:600;font-size:1.15rem;line-height:1.4;padding-bottom:1rem}
+#much h2{position:absolute;inset:12% 1.5rem auto}
+#ans{position:absolute;inset:auto 1.5rem 13%;font:700 clamp(1.8rem,7vw,3rem)/1.6 Ruqaa,serif;max-width:none}
+#much.lit{color:var(--blush)}
+#much.done{background:var(--red)}
+#much.done #hold,#much.done h2{visibility:hidden}
+#much.done #ans{inset:0 1.5rem;display:grid;place-content:center;font-size:clamp(2.6rem,11vw,5.5rem)}
+
+#letter{background:var(--red);padding-bottom:8rem}
+.paper{max-width:38rem;margin:auto;background:var(--blush);padding:clamp(2.2rem,8vw,4.5rem) clamp(1.5rem,7vw,4rem);text-align:right;border-radius:3px;box-shadow:0 24px 50px -18px #3d0416;font:400 clamp(1.55rem,6vw,2.1rem)/2.05 Ruqaa,serif}
+.paper p{max-width:none;margin:0 0 1.1rem;text-wrap:wrap}
+.paper .hi{font-weight:700;color:var(--red);font-size:1.3em;line-height:1.6}
+.paper .by{margin:1.6rem 0 0;text-align:left;font-weight:700;color:var(--red)}
+.w{opacity:0;transition:opacity .7s}
+.go .w{opacity:1}
+#letter .last{color:var(--blush);font:700 clamp(2.6rem,11vw,5rem)/1.6 Ruqaa,serif;max-width:none;margin-top:4.5rem}
+
+#mus{position:fixed;left:1rem;bottom:1rem;z-index:15;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--wine);color:var(--blush);display:grid;place-items:center;box-shadow:0 4px 14px #5e0a2455}
+#mus svg{width:1.5rem}
+#mus .off{display:none}#mus.mute .off{display:block}#mus.mute .onn{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="shut">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="h" d="M0 9.500C-15 0-10-9.500-4.800-9.500-2-9.500 0-7.500 0-5.500 0-7.500 2-9.500 4.800-9.500 10-9.500 15 0 0 9.500Z"/></defs></svg>
+
+<div id="cover">
+  <div class="back"></div><div class="fold"></div><div class="fold r"></div>
+  <div class="flapwrap"><div class="flap"></div></div>
+  <div id="to">إلى<b>مريم</b>دوسي على القلب</div>
+  <button id="seal" aria-label="افتحي الجواب"><svg viewBox="-12 -11 24 22"><use href="#h" fill="currentColor"/></svg></button>
+</div>
+
+<main>
+<section id="hero"><h1>مريم</h1><p>إنتي أغلى حاجة عندي</p></section>
+
+<section id="since">
+  <h2>يوم ٩ أكتوبر اتكلمنا لأول مرة</h2>
+  <p>ومن ساعتها بقالنا مع بعض</p>
+  <span id="days"></span><div id="unit"></div>
+  <p id="secs"></p>
+</section>
+
+<section id="song">
+  <p>والأغنية دي بتقول اللي في قلبي ليكي</p>
+  <div class="frame"><div id="yt"></div></div>
+</section>
+
+<section id="map">
+  <h2>كل قلب هنا يوم عدّى وإنتي معايا</h2>
+  <p>دوسي على أي قلب. وكل يوم جديد هيزيد قلب.</p>
+  <svg id="heart" aria-hidden="true"></svg>
+  <p id="say" aria-live="polite"></p>
+  <button class="pill" id="other">قلب تاني</button>
+</section>
+
+<section id="much">
+  <h2>عايزة تعرفي بحبك قد إيه؟</h2>
+  <div id="flood" aria-hidden="true"><svg><use id="fh" href="#h" fill="currentColor"/></svg></div>
+  <button id="hold">دوسي<br>ومتسيبيش</button>
+  <p id="ans" aria-live="polite"></p>
+</section>
+
+<section id="letter">
+  <div class="paper" id="paper">
+    <p class="hi">مريم،</p>
+    <p>يمكن مش بنتكلم كتير بسبب ضغط الشغل، بس متعرفيش أنا بحبك قد إيه.</p>
+    <p>وجودك مهم في حياتي، وإنتي أغلى حاجة عندي.</p>
+    <p>وبدعي إننا نكمل سوا طول العمر، وربنا يكمل لنا على خير.</p>
+    <p class="by">أحمد</p>
+  </div>
+  <p class="last">بحبك يا مريم</p>
+</section>
+</main>
+
+<button id="mus" class="mute" aria-label="تشغيل أو إيقاف الأغنية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<script>
+/* ===== اللي ممكن تغيّره ===== */
+const YEAR = 2026;              // سنة أول يوم اتكلمتوا فيه (٩ أكتوبر)
+const SONG = 'H9MUAiBeb3w';     // كود الأغنية من لينك يوتيوب
+/* ============================ */
+const $=id=>document.getElementById(id), DAY=864e5, HP='#h';
+const start=new Date(YEAR,9,9), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nf=new Intl.NumberFormat('ar-EG');
+const midnight=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const total=Math.max(1,Math.round((midnight(new Date())-start)/DAY));
+$('days').textContent=nf.format(total);
+$('unit').textContent=(total%100>=3&&total%100<=10)?'أيام':'يوم';
+const tick=()=>$('secs').textContent='يعني '+nf.format(Math.floor((Date.now()-start)/1000))+' ثانية، ولسه بنعدّ';
+tick();setInterval(tick,1000);
+
+/* قلب الأيام */
+const edge=Array.from({length:120},(_,i)=>{const a=i*Math.PI/60;return[Math.sin(a)**3*1.12,(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/15.5]});
+const inside=(x,y)=>{let c=false;for(let i=0,j=119;i<120;j=i++){const[a,b]=edge[i],[p,q]=edge[j];if(b>y!=q>y&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c};
+function lattice(s,o){const out=[];let r=0;for(let y=-1.1+o*s*.87;y<1;y+=s*.87,r++){const h=(r%2)*s/2;for(let i=0;i<60;i++){const x=h+i*s;if(x>1.2)break;if(inside(x+1e-6,y)){if(x)out.push([-x,y]);out.push([x,y])}}}return out}
+const count=total+1;            // من أول يوم لحد النهارده
+let s=.9,pts=[],best=null;
+for(let z=1.2*Math.sqrt(2.6/count);z>.55*Math.sqrt(2.6/count);z*=.99)for(let o=0;o<2;o+=.125){const q=lattice(z,o),x=q.length-count;if(x>=0&&(!best||x<best)){best=x+.001;pts=q;s=z}}
+const NS='http://www.w3.org/2000/svg',map=$('heart'),k=200;
+map.setAttribute('viewBox','-235 -170 470 400');
+const els=pts.map(([x,y],i)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href',HP);
+  u.setAttribute('transform',`translate(${(x*k).toFixed(1)} ${(-y*k).toFixed(1)}) scale(${(s*k/25).toFixed(3)})`);
+  if(i>=count)u.setAttribute('class','next');map.append(u);return u});
+const lines=['وجودك بيفرق في يومي كله','ربنا يخليكي ليا','بحبك أكتر من اللي بعرف أقوله','إنتي أحلى حاجة حصلت لي','حتى وأنا مشغول، إنتي في بالي','نفسي أكمل عمري كله معاكي','ضحكتك بتهوّن عليا أي تعب','كل ما أدعي، بدعي بيكي','مفيش حد في مكانتك عندي','بحمد ربنا عليكي','إنتي راحتي بعد أي يوم طويل','اليوم اللي فيه إنتي يوم حلو','قلبي اختارك ومبسوط باختياره','بكرة أحلى عشان إنتي فيه'];
+const df=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let cur=-1;
+function pick(i){if(cur>=0)els[cur].classList.remove('on');let d,t;
+  if(i>=count){cur=-1;d='يوم لسه جاي';t='وهنعيشه سوا إن شاء الله'}
+  else{cur=i;els[i].classList.add('on');d=df.format(new Date(YEAR,9,9+i));
+    t=i==0?'أول يوم اتكلمنا فيه':i==total?'النهارده، وبحبك أكتر من امبارح':lines[(i*5)%lines.length]}
+  const b=document.createElement('b'),p=document.createElement('span');b.textContent=d;p.textContent=t;$('say').replaceChildren(b,p)}
+map.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
+  let b=0,m=1e9;pts.forEach(([x,y],i)=>{const q=(x*k-p.x)**2+(-y*k-p.y)**2;if(q<m){m=q;b=i}});if(m<(s*k)**2)pick(b)};
+$('other').onclick=()=>{let i;do i=Math.floor(Math.random()*count);while(i==cur);pick(i)};
+pick(0);
+
+/* بحبك قد إيه */
+const steps=[[0,'قد كده؟'],[.22,'لأ، أكتر'],[.42,'أكتر بكتير'],[.62,'قد الدنيا كلها'],[.82,'لأ، ده أكتر من الدنيا']];
+let v=0,down=false,done=false,last=0,run=false;
+const much=$('much'),hold=$('hold'),ans=$('ans');
+const say=t=>{if(ans.textContent!=t)ans.textContent=t};
+function grow(now){const dt=Math.min(50,now-last)/1000;last=now;
+  v=Math.max(0,Math.min(1,v+(down?dt/4.2:-dt/1.2)));
+  const max=Math.hypot(much.clientWidth,much.clientHeight)/144*2.4;
+  const z=size(1+(max-1)*v*v*v);much.classList.toggle('lit',z*7>much.clientHeight*.3);
+  if(down)say(steps.filter(a=>v>=a[0]).pop()[1]);
+  if(v>=1){done=true;run=false;much.classList.add('done');hold.innerHTML='';hold.disabled=true;say('بحبك حب مالوش آخر');navigator.vibrate&&navigator.vibrate([60,60,120]);shower(70);return}
+  if(!down&&v===0){run=false;return}
+  requestAnimationFrame(grow)}
+function size(f){const z=6*f;$('fh').setAttribute('transform',`translate(${much.clientWidth/2} ${much.clientHeight/2}) scale(${z})`);return z}
+size(1);addEventListener('resize',()=>{if(!run&&!done)size(1)});
+const press=()=>{if(done||down)return;down=true;if(!run){run=true;last=performance.now();requestAnimationFrame(grow)}};
+const free=()=>{if(!down||done)return;down=false;say('متسيبيش، لسه مخلصتش')};
+hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);press()};
+hold.onpointerup=hold.onpointercancel=hold.onblur=free;
+hold.oncontextmenu=e=>e.preventDefault();
+hold.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();press()}};hold.onkeyup=free;
+
+/* ورد وقلوب */
+const cv=$('petals'),cx=cv.getContext('2d'),shape=new Path2D(document.querySelector('#h').getAttribute('d'));let ps=[],alive=false;
+function shower(n){if(calm)return;const r=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0);
+  for(let i=0;i<n;i++)ps.push({x:Math.random()*innerWidth,y:-30-Math.random()*innerHeight*.9,z:.5+Math.random()*1.1,a:Math.random()*6,w:Math.random()*6,c:['#e8456b','#fde7eb','#f0768f','#d32a55'][i%4]});
+  if(!alive){alive=true;let p=performance.now();requestAnimationFrame(function f(t){const d=Math.min(40,t-p)/16;p=t;cx.clearRect(0,0,innerWidth,innerHeight);
+    ps=ps.filter(q=>q.y<innerHeight+30);
+    for(const q of ps){q.y+=(1.6+q.z*1.5)*d;q.w+=.03*d;q.a+=.012*d;cx.save();cx.translate(q.x+Math.sin(q.w)*22,q.y);cx.rotate(q.a);cx.scale(q.z*Math.cos(q.w*1.3),q.z);cx.fillStyle=q.c;cx.fill(shape);cx.restore()}
+    if(ps.length)requestAnimationFrame(f);else{alive=false;cx.clearRect(0,0,innerWidth,innerHeight)}})}}
+
+/* الجواب يتكتب كلمة كلمة */
+let n=0;document.querySelectorAll('#paper p').forEach(p=>{const ws=p.textContent.split(' ');p.replaceChildren(...ws.flatMap(w=>{const e=document.createElement('span');e.className='w';e.textContent=w;e.style.transitionDelay=(calm?0:n++*.17)+'s';return[e,' ']}));n+=2});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!document.body.classList.contains('shut')){$('paper').classList.add('go');o.disconnect()}},{rootMargin:'0px 0px -35% 0px'}).observe($('paper'));
+
+/* الأغنية */
+let pl=null,ready=false,want=false;const mus=$('mus');
+window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{videoId:SONG,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,loop:1,playlist:SONG},events:{
+  onReady(){ready=true;if(want)pl.playVideo()},
+  onStateChange(e){mus.classList.toggle('mute',!(e.data==1||e.data==3))},
+  onError(){noSong()}}})};
+function noSong(){const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+SONG;a.target='_blank';a.rel='noopener';a.textContent='اسمعي الأغنية على يوتيوب';document.querySelector('.frame').replaceChildren(a);document.querySelector('.frame').style.cssText='aspect-ratio:auto;background:none';mus.hidden=true;mus.style.display='none';ready=false}
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=noSong;document.head.append(api);
+mus.onclick=()=>{if(!ready)return;if(pl.getPlayerState()==1)pl.pauseVideo();else{pl.playVideo();setTimeout(()=>{if(pl.getPlayerState()!=1&&pl.getPlayerState()!=3)$('song').scrollIntoView({behavior:'smooth',block:'center'})},2000)}};
+
+/* الفتح */
+document.querySelector('main').inert=true;mus.inert=true;
+history.scrollRestoration='manual';
+$('seal').onclick=()=>{want=true;if(ready)pl.playVideo();scrollTo(0,0);$('cover').classList.add('open');document.body.classList.remove('shut');document.querySelector('main').inert=false;mus.inert=false;setTimeout(()=>shower(110),700)};
+</script>
+</body>
+</html>
