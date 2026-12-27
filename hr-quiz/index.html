@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بنك أسئلة الموارد البشرية</title>
+<meta name="claude:search" content="An interactive HR exam practice quiz in Arabic with English questions. The student picks an answer, sees at once if it is right with an Arabic explanation, filters by chapter and difficulty, and repeats mistakes. It looks like a yellow bubble answer sheet that fills in as you go. Also: question bank, MCQ trainer, HRM test, بنك أسئلة.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141410);--ink:light-dark(#17170f,#f6f3e2);--soft:light-dark(#5b5a4c,#b9b59d);--line:light-dark(#d9d6c4,#44412f);--field:light-dark(#ffde3b,#2f2a0c);--mark:light-dark(#17170f,#ffde3b);--onmark:light-dark(#ffffff,#17170f);--ok:light-dark(#0b7a4b,#5fd6a0);--okbg:light-dark(#dff5e9,#12382a);--no:light-dark(#c2212b,#ff8d8d);--nobg:light-dark(#fde5e4,#43191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,button,.num{font-family:Alexandria,Tahoma,sans-serif}
+button{font-size:16px;font-weight:500;min-height:44px;padding:6px 16px;border:2px solid var(--mark);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--mark);color:var(--onmark)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid light-dark(#1d4ed8,#9db8ff);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--field);padding-block:24px 20px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;font-weight:800;margin:0 0 4px}
+header p{margin:0 0 16px;max-width:60ch}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:480px){.f{gap:6px}.f button{font-size:13px;padding:4px 10px}header{padding-block:18px 14px}}
+</style>
+<header><div class="w">
+<h1>بنك أسئلة الموارد البشرية</h1>
+<p>اختار إجابتك وهتعرف فورًا صح ولا غلط وليه. 100 سؤال على مقدمة HRM والتخطيط والاستقطاب والمقابلات.</p>
+<div class="f" id="fch" role="group" aria-label="الشابتر"></div>
+<div class="f" id="flv" role="group" aria-label="المستوى"></div>
+</div></header>
+<style>
+main{display:grid;gap:28px;padding-block:24px 40px}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1fr) 236px}}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) 380px;gap:56px}}
+#meta{color:var(--soft);font-size:15px}
+#q{font:700 clamp(20px,3vw,26px)/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif;margin:6px 0 18px;text-align:left}
+#q:focus{outline:none}
+#o{display:grid;gap:10px}
+#o button{display:flex;gap:12px;align-items:center;text-align:left;border-radius:14px;border-color:var(--line);font-family:inherit;padding:10px 14px;opacity:1}
+#o button:not(:disabled):hover{border-color:var(--mark)}
+#o i{flex:none;width:32px;height:32px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+#o .ok{background:var(--okbg);border-color:var(--ok)}#o .ok i{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+#o .no{background:var(--nobg);border-color:var(--no)}#o .no i{background:var(--no);color:var(--bg);border-color:var(--no)}
+#e{margin-top:16px;padding:14px 18px;border-radius:14px;background:var(--okbg)}
+#e.bad{background:var(--nobg)}#e.neutral{background:var(--field)}
+#e strong{display:block;font-family:Alexandria,Tahoma,sans-serif}
+#e p{margin:4px 0 0}#e ul{margin:6px 0 0;padding-inline-start:22px}
+.nav{display:flex;gap:10px;margin-top:18px}
+aside{align-self:start}
+.sc{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.sc div{font-size:14px;color:var(--soft);line-height:1.3}
+.sc .num{display:block;font-size:30px;font-weight:800;color:var(--ink)}
+#s{background:var(--field);border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px}
+#s button{min-height:0;padding:0;aspect-ratio:1;font-size:13px;border-width:1.5px;display:grid;place-items:center}
+#s .ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+#s .no{background:var(--no);border-color:var(--no);color:var(--bg)}
+#s [aria-current=true]{outline:3px solid var(--mark);outline-offset:1px}
+.x{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.x button{font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:16px 32px;color:var(--soft);font-size:14px}
+</style>
+<main class="w">
+<section aria-live="polite">
+<div id="meta"></div>
+<h2 id="q" dir="ltr" tabindex="-1"></h2>
+<div id="o" dir="ltr"></div>
+<div id="e" hidden></div>
+<div class="nav"><button id="prev">السابق</button><button id="next" class="main">التالي</button></div>
+</section>
+<aside aria-label="ورقة الإجابة">
+<div class="sc"><div><span class="num" id="n1">0</span>صح</div><div><span class="num" id="n2">0</span>غلط</div><div><span class="num" id="n3">0</span>لسه</div></div>
+<div id="s"></div>
+<div class="x"><button id="wrong" aria-pressed="false">غلطاتي بس</button><button id="retry">امسح إجابات المجموعة دي</button></div>
+</aside>
+</main>
+<footer><div class="w">أسئلة تدريبية مكتوبة على محتوى سلايدز المنهج، مش امتحانات سابقة. اللي عليه «من الكتاب» تعريفه مش مكتوب نصًا في السلايدز. إجاباتك محفوظة على جهازك إنت بس.</div></footer>
+<script>
+{
+// [chapter, level (1 easy, 2 hard, 3 essay), question, options (first = correct; true/false; null = essay), explanation]
+const Q=[
+[1,1,"HRM is the process of acquiring, training, appraising, and ______ employees.",["compensating","promoting","dismissing","controlling"],"التعريف فيه أربع أفعال: acquiring (تجيبهم)، training (تدربهم)، appraising (تقيّمهم)، compensating (تدفع لهم). وبعدهم الاهتمام بعلاقات العمل والصحة والسلامة والعدالة."],
+[1,1,"Which is NOT one of the five management functions?",["Marketing","Planning","Staffing","Leading"],"الخمسة: Planning, Organizing, Staffing, Leading, Controlling. الـ Marketing قسم في الشركة، مش وظيفة إدارية بيعملها كل مدير."],
+[1,1,"The person who accomplishes the organization’s goals by managing the efforts of its people is the:",["manager","employee","recruiter","job analyst"],"كلمة السر managing the efforts of people. الموظف عنده دور رسمي وبيشتغل مع غيره للهدف، لكن مش بيدير مجهود الناس."],
+[1,1,"Which management function is most closely related to HRM?",["Staffing","Controlling","Organizing","Leading"],"الـ Staffing هو تعيين الناس وتدريبهم وتقييمهم ومكافأتهم، وده جوهر الـ HRM."],
+[1,1,"A manager who assists and advises line managers is a:",["staff manager","line manager","production manager","sales manager"],"Staff = نصيحة ومساعدة. Line = توجيه مباشر للمرؤوسين ومسؤولية عن إنجاز مهام المنظمة."],
+[1,1,"HRM is the responsibility of every manager.",true,"دي أول فكرة أساسية في الكتاب. أي مدير بيختار ناس ويدربهم ويقيّمهم، حتى لو مش في قسم الـ HR."],
+[1,1,"The bottom line of managing is:",["getting results","reducing staff","avoiding lawsuits","writing policies"],"ممكن تخطط وتنظم كويس، لكن الحكم في الآخر على النتايج، والنتايج بتيجي عن طريق الناس."],
+[1,1,"Which of these is a personnel mistake?",["Experiencing high turnover","Linking pay to performance","Providing better training","Providing a safer workplace"],"الـ turnover العالي معناه ناس بتسيب الشغل كتير، فتدفع تكلفة تعيين وتدريب من جديد. الباقي ممارسات كويسة من الـ High-Performance Work Systems."],
+[1,1,"The specialist who searches for qualified job applicants is the:",["recruiter","job analyst","compensation manager","training specialist"],"الـ job analyst بيدرس الوظيفة نفسها، والـ compensation manager مسؤول عن الأجور، والـ training specialist عن التدريب."],
+[1,1,"Standards someone uses to decide what his or her conduct should be are called:",["ethics","laws","policies","strategies"],"الأخلاق معايير للسلوك. القانون بتفرضه الدولة، والسياسة بتحطها الشركة. ممكن تصرف يكون قانوني ومش أخلاقي."],
+[1,1,"Human capital refers to:",["employees’ knowledge, skills and expertise","money paid to employees","company equipment","the HR department’s budget"],"كلمة capital بتخدع وتخليك تفكر في فلوس. المقصود إن معرفة ومهارة الموظفين أصل زي رأس المال. (من الكتاب)"],
+[1,1,"Which certificate is for SENIOR HR professionals?",["SPHR","PHR","GPHR","SHRM"],"حرف S يعني Senior. الـ PHR للمحترف، والـ GPHR للعالمي (Global). أما SHRM فهي الجمعية نفسها مش الشهادة."],
+[1,1,"Evidence-based HRM relies mainly on the manager’s intuition.",false,"العكس. بيعتمد على ثلاث مصادر: actual measurements و existing data و research studies."],
+[1,1,"Moving jobs to other countries is called:",["offshoring","downsizing","leveraging","job posting"],"Downsizing = تقليل عدد الموظفين. Leverage = مديونية. Job posting = إعلان داخلي عن وظيفة."],
+[1,1,"A small company’s HR chart shows an HR manager, an HR coordinator, and a(n):",["office generalist","labor lawyer","EEO coordinator","assistant director"],"الشركة الصغيرة بتعتمد على generalist بيعمل كذا حاجة. التخصصات الكتير بتظهر في الشركات الكبيرة."],
+[1,2,"An HR manager makes a department follow the company’s hiring policy. Which authority is she using?",["Functional authority","Line authority","Staff authority","Implied authority"],"بتنسّق وبتلزم الأقسام بسياسة المنظمة، وده الـ functional authority. مش staff لأن الـ staff نصيحة من غير إلزام، ومش line لأن القسم ده مش تحت إدارتها."],
+[1,2,"An HR manager directs the work of the recruiters in his own department. This is:",["line authority","functional authority","staff authority","employee advocacy"],"فخ مشهور: مدير الـ HR يعتبر staff بالنسبة للشركة، لكن <b>جوه قسمه</b> عنده line authority على مرؤوسيه."],
+[1,2,"Managers treat the HR manager’s suggestions as orders because she is close to top management. This is:",["implied authority","line authority","functional authority","coordinative authority"],"محدش أداها سلطة رسمية، لكن الناس <b>بتفترضها</b> لقربها من الإدارة العليا. في السلايدز مكتوبة تحت الـ Line function. (التعريف من الكتاب)"],
+[1,2,"Which HR group assigns HR people to work inside departments?",["Embedded HR unit","Transactional HR group","Corporate HR group","Centers of expertise"],"Embedded = مزروع جوه القسم. Transactional = خدمات روتينية. Corporate = مع الإدارة العليا. Centers of expertise = استشارات متخصصة. (التعريفات من الكتاب)"],
+[1,2,"Routine, day-to-day benefits administration fits best in the:",["transactional HR group","corporate HR group","center of expertise","embedded HR unit"],"إدارة المزايا خدمة يومية متكررة، والسلايدز نفسها بتضرب بيها المثل للـ transactional services."],
+[1,2,"Between 1986 and 2016, workers aged 55+ as a percent of the workforce:",["rose from 12.6% to 22.7%","fell from 19.8% to 12.7%","fell from 79.8% to 64.6%","rose from 6.9% to 16.4%"],"القوى العاملة بتكبر في السن. الاختيارات التانية أرقام صح لكن لفئات تانية: سن 16–24، و White non-Hispanic، و Hispanic origin."],
+[1,2,"Which jobs did the largest share of employers plan to offshore as of 2008?",["Computer programmers and software developers","Marketing personnel","HR personnel","General managers"],"حوالي 36% لكل واحدة. الـ Marketing كانت الأقل في الرسم، تحت 10%."],
+[1,2,"According to CFOs, human capital has its greatest effect on:",["customer satisfaction","profitability","growth","speed to market"],"رضا العملاء فوق 90%، والربحية تاني حاجة بحوالي 82%. ناس كتير بتختار الربحية لأن السؤال عن مديرين ماليين، وده الفخ. الـ growth كانت الأقل."],
+[1,2,"All are practices of high-performance work systems EXCEPT:",["reducing training to cut costs","paying higher wages","linking pay to performance","screening applicants more effectively"],"النظام ده بيقدم تدريب أكتر وأحسن. تقليل التدريب عكس الفكرة."],
+[1,2,"HR wants to assess cost per hire and compare skills with strategic needs. It should use:",["data warehouses and analytical programs","web portals","electronic signatures","streaming desktop video"],"المثال ده مكتوب في جدول 1–2 قدام data warehouses. كلمة السر: تحليل ومقارنة."],
+[1,2,"Employees sign up for benefits and update their own information through:",["web portals","ASPs","monitoring software","data warehouses"],"الـ portal بيستخدمه الموظف بنفسه. الـ ASP شركة بره بتستضيف البرنامج وتديره للشركة، زي معالجة طلبات التوظيف."],
+[1,2,"Because of current trends, companies must be all of the following EXCEPT:",["organized with more management layers","more cost-effective","quality conscious","human-capital oriented"],"العكس: organized flatter يعني مستويات إدارية أقل."],
+[1,2,"High-tech jobs, service jobs and knowledge work belong to which trend?",["Trends in the nature of work","Workforce and demographic trends","Globalization and competition","Indebtedness and deregulation"],"التلاتة بيوصفوا <b>نوع الشغل</b>. الـ demographic بيوصف <b>مين</b> بيشتغل: Generation Y و retirees و nontraditional workers."],
+[1,2,"Interpreting company policies and controlling labor costs are responsibilities of HR managers only.",false,"الاتنين من مسؤوليات الـ <b>line manager</b> العشرة."],
+[1,2,"HR creates value mainly by:",["producing the employee behaviors the strategy needs","cutting salaries across the company","hiring as many people as possible","increasing written procedures"],"السلسلة: أنشطة HR، بعدها سلوك الموظفين، بعدها الأهداف الاستراتيجية. مثال: لو الاستراتيجية خدمة ممتازة، الـ HR يعيّن ويدرّب ويكافئ على خدمة العملاء."],
+[1,2,"Which is NOT listed as an HRM-related ethical issue?",["Product pricing","Workplace safety","Employee privacy rights","Comparable work"],"التسعير موضوع تسويق. القضايا الستة: السلامة، أمن السجلات، سرقة الموظفين، affirmative action، comparable work، والخصوصية."],
+[1,2,"The “new” HR manager should:",["focus on big-picture issues and learn more about business","focus only on administrative work","avoid outsourcing or technology","leave measurement to finance"],"التلات تحديات: القضايا الاستراتيجية، طرق جديدة للخدمات الروتينية، ومعرفة أوسع بالبيزنس. ولازم يدافع عن خططه بأرقام."],
+[5,1,"What is the FIRST step in the recruitment and selection process?",["Decide what positions to fill","Build a candidate pool","Have candidates complete application forms","Interview the final candidates"],"مينفعش تدور على ناس قبل ما تعرف محتاج إيه. الترتيب: تخطيط، بعده تجميع مرشحين، بعده طلبات وفرز، بعده أدوات اختيار، بعده المقابلة والقرار."],
+[5,1,"Deciding how to fill the company’s most important executive jobs is called:",["succession planning","ratio analysis","job posting","alternative staffing"],"Succession = خلافة، مين هييجي بعد مين في المناصب الكبيرة. الـ personnel planning أعم وبيغطي كل الوظائف."],
+[5,1,"Which is NOT a tool for forecasting personnel needs?",["Replacement chart","Trend analysis","Ratio analysis","Scatter plot"],"الـ replacement chart بيتنبأ بالـ <b>supply</b> من جوه الشركة، مش بالاحتياج. متخلطش بين الاحتياج والمعروض."],
+[5,1,"Studying a firm’s past employment levels to predict future needs is:",["trend analysis","ratio analysis","a yield pyramid","a skills inventory"],"Trend = اتجاه عبر السنين. الـ ratio بتستخدم نسبة بين عامل زي المبيعات وعدد الموظفين. (التعريف من الكتاب)"],
+[5,1,"Which is an advantage of hiring from inside?",["Less training and orientation required","New ideas from outside","It breaks the status quo","Rejected applicants are always satisfied"],"المرشح الداخلي عارف الشركة. الأفكار الجديدة ميزة التعيين من بره، والمرفوض داخليًا ممكن يزعل وده عيب."],
+[5,1,"Publicizing an open job to current employees is called:",["job posting","headhunting","offshoring","college recruiting"],"الـ job posting إعلان داخلي. طرق إيجاد المرشح الداخلي: job posting، إعادة تعيين موظف سابق، و succession planning. (التعريف من الكتاب)"],
+[5,1,"In advertising, AIDA stands for:",["Attention, Interest, Desire, Action","Analysis, Interview, Decision, Action","Attention, Information, Decision, Agreement","Appraisal, Interest, Desire, Ability"],"بالترتيب: يشد انتباهه، يهتم، يرغب في الوظيفة، ثم يتصرف ويقدّم."],
+[5,1,"The three types of employment agencies are:",["public, private and nonprofit","local, national and global","temporary, permanent and contract","internal, external and online"],"Public حكومية، nonprofit غير هادفة للربح، private خاصة وبتاخد مقابل."],
+[5,1,"Executive recruiters are also known as:",["headhunters","walk-ins","temps","telecommuters"],"بيصطادوا المديرين التنفيذيين. الـ walk-ins ناس بتيجي تقدم بنفسها."],
+[5,1,"People who apply directly at the employer’s office on their own are:",["walk-ins","referrals","interns","contingent workers"],"القاعدة: عاملهم باحترام حتى لو مفيش وظيفة. أما الـ referrals فموظف عندك هو اللي رشحهم."],
+[5,1,"Employee referral programs are a cost-effective way to recruit.",true,"رخيصة، والموظف اللي رشّح بيحس بمسؤولية. لكن الاعتماد عليها لوحدها ممكن يبقى تمييزي."],
+[5,1,"Which is an advantage of recruiting via the Internet?",["Immediate applicant responses","Better reach to older workers","Only qualified people apply","No privacy concerns"],"مزاياه: تكلفة أقل، ردود فورية، فرز ومتابعة أونلاين. والتلاتة التانيين عكس عيوبه بالظبط."],
+[5,1,"A key benefit of temporary workers is that:",["they allow a trial run before permanent hiring","they are more committed to the firm","agencies charge no fees","they need no job description"],"تجربهم قبل ما تثبتهم، وبتدفع وقت الشغل بس. عيوبهم رسوم الوكالة وقلة الالتزام."],
+[5,1,"Which factor affects the supply of OUTSIDE candidates?",["The expected unemployment rate","Replacement charts","Skills inventories","Employee morale"],"البطالة العالية معناها مرشحين متاحين أكتر. الـ charts والـ inventories للمعروض من جوه."],
+[5,1,"The recruitment and selection process is described as a series of:",["hurdles","rewards","contracts","audits"],"حواجز: كل مرحلة بتصفّي ناس لحد ما توصل لأفضل مرشح."],
+[5,2,"A firm needs 50 new hires. Ratios are: offers to hires 2:1, interviews to offers 3:2, invited to interviewed 4:3, leads to invited 6:1. How many leads are needed?",["1,200","600","900","200"],"امشي بالعكس: 50×2 = 100 عرض، 100×3/2 = 150 مقابلة، 150×4/3 = 200 دعوة، 200×6 = <b>1,200</b>."],
+[5,2,"Using the same ratios (2:1, 3:2, 4:3, 6:1), how many LEADS are needed for 20 hires?",["480","240","400","1,200"],"20×2 = 40، 40×3/2 = 60، 60×4/3 = 80، 80×6 = <b>480</b>. اختصار: كل تعيين محتاج 24 lead، و20×24 = 480."],
+[5,2,"With the same ratios, how many candidates must be INTERVIEWED to hire 30?",["90","60","120","720"],"30×2 = 60 عرض، 60×3/2 = <b>90</b>. الـ 60 هي العروض، والـ 120 هي المدعوين. اقف عند المرحلة المطلوبة."],
+[5,2,"If a pyramid shows 1,200 leads and 200 invited, about what percent of leads are invited?",["About 16–17%","50%","67%","75%"],"200 ÷ 1,200 = 16.7%، ومكتوبة في السلايد 16%. الـ 75% هي 150/200، والـ 67% هي 100/150، والـ 50% هي 50/100."],
+[5,2,"One salesperson generates $500,000 in sales a year. Next year’s sales target is $5 million. Using ratio analysis, how many salespeople are needed?",["10","5","15","25"],"5,000,000 ÷ 500,000 = <b>10</b>. الـ ratio analysis بيفترض إن الإنتاجية ثابتة، ولو اتغيرت التوقع هيغلط. (مثال تدريبي)"],
+[5,2,"A firm has 6 salespeople, each selling $400,000. It expects $4 million in sales. How many MORE must it hire?",["4","10","6","2"],"4,000,000 ÷ 400,000 = 10 مطلوبين. عندك 6، يبقى محتاج <b>4</b>. الفخ إنك تقف عند 10. (مثال تدريبي)"],
+[5,2,"In the hospital scatter plot, about how many nurses are projected for 1,200 beds?",["1,210","860","1,000","1,400"],"بنمد الخط لحد 1,200 سرير فيقابل حوالي 1,210 ممرض. الـ 860 هي القيمة الفعلية عند 900 سرير."],
+[5,2,"Which is a drawback of traditional forecasting techniques?",["They ignore the impact of strategic initiatives","They depend too little on history","They assume staff will always decrease","They discourage large staffs"],"بتعتمد على التاريخ زيادة، وبتفترض إن زيادة العمالة <b>حتمية</b>، وبتدعم مكافأة المدير على كبر فريقه. الاختيارات التانية معكوسة."],
+[5,2,"On a replacement chart, a manager is “satisfactory” and “needs further training”. These two ratings show:",["present performance and promotion potential","salary level and seniority","age and experience","test score and interview score"],"المثلث = الأداء الحالي. المربع = جاهزية الترقية. ممكن حد أداؤه كويس ولسه مش جاهز للترقية."],
+[5,2,"“Inbreeding” as a disadvantage of internal hiring means:",["a tendency to maintain the status quo","hiring employees’ relatives","high recruiting costs","losing company secrets"],"لما كل المديرين طالعين من نفس المكان بيفكروا بنفس الطريقة، فالوضع القائم بيستمر. الكلمة مش معناها تعيين الأقارب."],
+[5,2,"A recruiter who is paid only when a candidate is hired is:",["contingent-based","retained","on-demand","public"],"Contingent = مشروط بالتعيين. Retained = بياخد أتعابه على البحث نفسه سواء حصل تعيين أو لا. (التعريف من الكتاب)"],
+[5,2,"A temp worker has performance problems. What should the supervisor do?",["Ask the staffing agency to counsel the worker","Coach the worker directly","Terminate the worker directly","Negotiate lower pay with the worker"],"القاعدة: التدريب والأجر والتقييم والإجازات وإنهاء الخدمة كلها <b>من خلال الوكالة</b>."],
+[5,2,"Which should a manager NOT do with temporary employees?",["Negotiate their pay rate","Refer them to public job postings","Contact the agency to end an assignment","Direct vacation requests to the agency"],"الأجر بتحدده الوكالة. الباقي هو التصرف الصح المكتوب في Figure 5–10."],
+[5,2,"A firm needs short-term specialized recruiting help for one project without paying a traditional search firm. It should use:",["ODRS","a retained executive searcher","a public agency","offshoring"],"On-Demand Recruiting Services: دعم قصير المدى لمشروع معين من غير تكلفة شركات البحث التقليدية."],
+[5,2,"In-house contingent workers are employed by:",["the company itself, on a short-term basis","the temp agency","a technical services firm","the government"],"السلايد بتقول employed by the company لكن بعقد قصير المدى. الـ contract technical employees هم اللي تبع شركة بره ولمشاريع طويلة."],
+[5,2,"Realistic job previews mainly help to:",["reduce later turnover","increase the number of applicants","hide the job’s disadvantages","shorten application forms"],"لما المتقدم يعرف المميزات <b>والعيوب</b> من الأول مش هيتصدم ويسيب الشغل."],
+[5,2,"Which has a large positive effect on applicants’ decision to accept a job?",["Recruiter warmth","The length of the ad","The number of interviewers","Using newspapers"],"علشان كده بنختار اللي بيقابل المتقدمين على أساس مهاراته في التعامل."],
+[5,2,"In Figure 5–11, which was among the MOST effective recruiting sources?",["Employee referral programs","Radio and television","Career fairs","Newspapers"],"الأعلى: major job boards و niche boards و professional/trade boards و employee referrals. الراديو والتلفزيون كان الأقل."],
+[5,2,"All are advantages of centralizing recruiting EXCEPT:",["it guarantees lower salaries","it reduces duplication of HR activities","it ensures compliance with EEO laws","it fosters effective online recruiting"],"المزايا الأربعة: الأولويات الاستراتيجية، تقليل التكرار، الالتزام بقوانين EEO، والاستقطاب أونلاين. المرتبات مش منهم."],
+[5,2,"The best medium for recruiting specialized employees is:",["trade and professional journals","local newspapers","radio","walk-ins"],"الجرايد لسوق محلي، المجلات المهنية للمتخصصين، والإنترنت للسوق العالمي."],
+[5,2,"In the two-stage process, a conditional job offer is made:",["after the applicant is found qualified, but before second-stage conditions are met","before reviewing the application","only after the employee starts work","instead of an interview"],"الأول: طلب ومقابلة واختبارات وتحقق من الخلفية. لو مؤهل ياخد عرض <b>مشروط</b> بباقي الشروط."],
+[5,2,"Which question is shown as acceptable only AFTER a conditional offer?",["Have you had any major illness in the past 10 years?","What experience do you have in this field?","Why do you want to work here?","What do you know about our organization?"],"الأسئلة الصحية ممكن تفتح باب التمييز لو اتسألت بدري. الباقي أسئلة مقابلة عادية. (حسب القانون الأمريكي في السلايدز)"],
+[5,2,"Which application-form topic is legally sensitive?",["Marital status","Job-related experience","Skills required for the job","Previous job titles"],"مناطق حساسة: الحالة الاجتماعية، سجل القبض، الإعاقة، السكن، العضوية في منظمات، والمؤهلات التعليمية. الخبرة المرتبطة بالوظيفة عادي."],
+[5,2,"To avoid problems with an employment agency, a firm should let the agency do all reference checking.",false,"السلايد بتقول راجع references المرشح النهائي <b>بنفسك</b>. ونفس النصيحة مع الـ executive recruiters."],
+[5,2,"The system that controls who can see which HR records uses:",["access matrices","yield pyramids","scatter plots","replacement cards"],"الـ access matrix بيحدد مين يشوف إيه من البيانات. مرتبط بقوانين زي Privacy Act 1974 و HIPAA."],
+[6,1,"An interview is basically:",["a conversation in which questions are asked to obtain information","a written test","a legal contract","a training session"],"محادثة بين interviewer بيسأل و interviewee بيجاوب، والهدف الحصول على معلومات."],
+[6,1,"The traditional and most common type of interview is the:",["face-to-face interview","phone interview","panel interview","stress interview"],"هدفها بناء rapport وإظهار إزاي مؤهلاتك هتفيد المنظمة. مهم فيها الـ eye contact."],
+[6,1,"Which interview is held with an employee who is leaving the company?",["Exit interview","Stress interview","Technical interview","Phone interview"],"علشان يعرفوا سبب المغادرة ويسيبوا صورة كويسة. بيعملها المدير المباشر أو مدير الـ HRD."],
+[6,1,"A panel usually includes:",["three or five members","one member","two members","ten members"],"لجنة اختيار، كل عضو بيدي درجات، والقرار النهائي جماعي."],
+[6,1,"Which interview shows how well you work under pressure?",["Stress interview","Exit interview","Phone interview","Face-to-face interview"],"أسئلة محرجة أو عدوانية متعمدة. هم بيقيّموا رد فعلك أكتر من الإجابة."],
+[6,1,"A technical interview focuses on problem solving and creativity.",true,"وأحيانًا بتبقى على الكمبيوتر بأسئلة multiple-choice."],
+[6,1,"How early should you arrive for an interview?",["At least 15 minutes","Exactly on time","One hour","5 minutes late is fine"],"السلايد بتقول 15 دقيقة على الأقل لانطباع أول كويس، وتجرب الطريق قبلها بيوم بنفس المواصلة."],
+[6,1,"The interviewer should do most of the talking.",false,"المتقدم هو اللي يتكلم أغلب الوقت، لأن الهدف تاخد منه معلومات. والمحاور يفضل متحكم في الموضوع والوقت."],
+[6,2,"“Tell me about a time you had to work with someone you didn’t like.” This question belongs to which interview?",["Behavioral","Stress","Technical","Exit"],"صيغة Tell me about a time علامة الـ behavioral: موقف <b>حقيقي حصل</b>. متختارش stress لمجرد إن الموضوع مضايق."],
+[6,2,"The behavioral interview assumes that:",["past behavior is the best indicator of future performance","pressure reveals personality","groups make better decisions","skills can’t be measured"],"علشان كده بيسأل عن اللي عملته فعلًا مش اللي ممكن تعمله. اسمها التاني competency-based."],
+[6,2,"A company has 200 applicants and wants a shortlist before meeting anyone. The best choice is:",["phone interviews","panel interviews","exit interviews","stress interviews"],"التليفون بيقلل العدد قبل المقابلة المباشرة، وكمان بينفع لو المتقدم في بلد تانية."],
+[6,2,"An interviewer asks several unrelated questions at once and gives no time to answer. This is a:",["stress interview","behavioral interview","panel interview","technical interview"],"علاماته: أكتر من سؤال مع بعض، مفيش وقت للرد، نبرة استجواب، أسئلة ملهاش علاقة ببعض، واستفزاز المشاعر."],
+[6,2,"What is the difference between a panel and a stress interview?",["Panel is about who interviews; stress is about how questions are asked","Panel is for leavers; stress is for new staff","Panel is by phone; stress is face-to-face","There is no difference"],"الـ panel بيوصف <b>العدد</b>، والـ stress بيوصف <b>الأسلوب</b>. نظريًا لجنة ممكن تعمل stress interview."],
+[6,2,"Which is a purpose of an interview that a CV cannot serve?",["Judging communication and overall personality","Listing previous employers","Showing graduation year","Giving contact details"],"المقابلة بتقيس اللي مش مكتوب في الـ CV: الشخصية، التواصل، الدوافع، ونقاط القوة والضعف الفعلية."],
+[6,2,"Which is a “do” for interviewers?",["Ask both open and closed questions","Form an early judgment","Interrupt to save time","Assume you understood the answer"],"المفتوحة تخليه يحكي، والمقفولة تأكد معلومة. والباقي من الـ don’ts: لا افتراض، لا حكم مسبق، لا مقاطعة."],
+[6,2,"Verbally accepting a job offer is described as:",["a verbal contract","an informal opinion","a conditional offer","a reference"],"إنت اديت كلمتك. لو متردد اطلب وقت وحدد ميعاد رد خلال 24 ساعة والتزم بيه."],
+[6,2,"“No wet fish handshakes” means you should:",["shake hands warmly with a firm grip","avoid shaking hands","shake hands very hard","wash your hands first"],"Wet fish يعني سلام مرخي وضعيف. المطلوب قبضة ثابتة ودافية."],
+[6,2,"At the end of an interview, asking questions is a sign of poor preparation.",false,"العكس، دي فرصتك تبين إنك بحثت عن الشركة ومجهز أسئلة عن الدور."],
+[1,3,"Compare line managers and staff managers, and explain functional authority.",null,"<ul><li><b>Line manager:</b> عنده line authority يوجّه المرؤوسين، ومسؤول عن إنجاز مهام المنظمة. مثال: مدير الإنتاج.</li><li><b>Staff manager:</b> ينصح ويساعد مديري الخط. مثال: مدير الـ HR.</li><li><b>Functional authority:</b> سلطة مدير الـ HR في تنسيق أنشطة الأفراد وإلزام الأقسام بسياسات المنظمة.</li><li><b>نقطة تكسبك درجة:</b> مدير الـ HR عنده line authority جوه قسمه.</li></ul>"],
+[1,3,"Why is HRM important to ALL managers? Give examples.",null,"<ul><li>كل مدير بيحقق النتايج عن طريق الناس.</li><li>بيتجنب أخطاء زي: تعيين الشخص الغلط، turnover عالي، مقابلات بتضيع وقت، قضايا تمييز، مخالفات OSHA، مرتبات غير عادلة، وقلة تدريب.</li><li><b>الختام:</b> ممكن مدير يخطط كويس ويفشل لأنه اختار ناس غلط أو ماحفزهمش.</li></ul>"],
+[1,3,"List and briefly explain the six trends shaping HRM.",null,"<ul><li>العولمة والمنافسة.</li><li>المديونية (leverage) وإلغاء القيود (deregulation).</li><li>التكنولوجيا.</li><li>طبيعة الشغل: high-tech و service و knowledge work.</li><li>القوى العاملة والديموغرافيا: كبر السن والتنوع و Generation Y.</li><li>التحديات الاقتصادية بعد 2007/2008.</li></ul><p><b>اربطها بالنتيجة:</b> شركات أسرع وأقل تكلفة، و HR استراتيجي بيثبت كلامه بأدلة.</p>"],
+[5,3,"Case: A manager always promotes from inside. Morale is high, but the company has had no new ideas for years. Explain, and advise.",null,"<ul><li><b>التشخيص:</b> المزايا ظاهرة (morale والتزام وتدريب أقل)، لكن حصل <b>inbreeding</b>، يعني تمسك بالوضع القائم.</li><li><b>الحل:</b> خليط من الداخل والخارج: job posting الأول، ومعاه مصادر خارجية للوظائف اللي محتاجة تجديد.</li><li><b>خد بالك:</b> اشرح للموظف المرفوض السبب علشان ميبقاش discontented.</li></ul>"],
+[5,3,"List the five steps of the recruitment and selection process.",null,"<ol><li>تحديد الوظائف بالـ planning and forecasting.</li><li>بناء candidate pool داخلي أو خارجي.</li><li>Application forms ومقابلات فرز مبدئية.</li><li>Selection tools لتحديد المناسبين.</li><li>المشرف وغيره يقابلوا المرشحين ويقرروا العرض لمين.</li></ol>"],
+[5,3,"Discuss the advantages and disadvantages of using temporary employees.",null,"<ul><li><b>المزايا:</b> تدفع وقت الشغل بس، trial run، ومفيش تكاليف استقطاب وفرز ومرتبات.</li><li><b>العيوب:</b> رسوم الوكالة وقلة الالتزام.</li><li><b>مخاوف المؤقتين:</b> معاملة غير إنسانية، عدم أمان، مفيش تأمين ومعاش، وتضليل بخصوص التثبيت.</li></ul>"],
+[5,3,"Case: Rewrite this weak ad using AIDA: “Accountant needed. 3 years’ experience. Send CV.”",null,"<ul><li><b>Attention:</b> Ready to lead the numbers behind a growing company?</li><li><b>Interest:</b> شغل متنوع مع فريق صغير ومسؤولية حقيقية.</li><li><b>Desire:</b> المرتب والمزايا وفرص التدريب.</li><li><b>Action:</b> Apply by email this week.</li></ul><p>الإعلان الضعيف فيه شروط بس. اللي بيجيب ناس بيقول الوظيفة هتديهم إيه، وبمعلومات محددة.</p>"],
+[5,3,"Explain the drawbacks of traditional forecasting techniques.",null,"<ul><li>تركز على التاريخ والعلاقات السابقة.</li><li>تتجاهل أثر المبادرات الاستراتيجية.</li><li>تدعم مكافأة المدير على كبر فريقه.</li><li>تفترض إن زيادة العمالة حتمية.</li><li>تثبّت الطرق المعتادة في الشغل.</li></ul><p><b>مثال:</b> شركة هتشغّل نظام آلي السنة الجاية، والـ trend هيقول زوّد موظفين وهي محتاجة أقل.</p>"],
+[6,3,"Case: A company loses many good employees and doesn’t know why. Which interview helps, who conducts it, and what are its goals?",null,"<ul><li><b>النوع:</b> Exit interview.</li><li><b>مين يعملها:</b> المدير المباشر أو مدير الـ HRD.</li><li><b>الأهداف:</b> معرفة سبب المغادرة، وترك صورة كويسة عن الشركة.</li><li><b>إضافة:</b> جمّع الإجابات ودور على سبب متكرر زي الأجر أو أسلوب مدير معين، وده evidence-based HRM.</li></ul>"],
+[6,3,"List the seven types of interviews with one key idea for each.",null,"<ul><li><b>Face-to-face:</b> الأشهر، بناء rapport.</li><li><b>Behavioral:</b> السلوك السابق يتنبأ بالمستقبل.</li><li><b>Phone:</b> تقليل العدد أو بعد المسافة.</li><li><b>Panel:</b> لجنة وقرار جماعي.</li><li><b>Exit:</b> ليه الموظف ماشي.</li><li><b>Stress:</b> رد الفعل تحت الضغط.</li><li><b>Technical:</b> حل المشكلات والإبداع.</li></ul>"]
+];
+// equations read left to right inside the Arabic text
+Q.forEach(q=>q[4]=q[4].replace(/\d[\d,.]*(?:\s*[×÷=\/]\s*(?:<b>)?\d[\d,.]*%?(?:<\/b>)?)+/g,m=>`<bdi dir="ltr">${m}</bdi>`));
+const $=i=>document.getElementById(i),KEY='hr-quiz-v1';
+const CH={0:'كل المنهج',1:'الشابتر 1',5:'الشابتر 5',6:'المقابلات'},LV={0:'كل المستويات',1:'سهل',2:'صعب',3:'مقالي وحالات'};
+// fixed order per question so a letter never changes between visits
+const opts=Q.map((q,i)=>{const o=q[3];if(o===null)return null;if(typeof o==='boolean')return[['True',o],['False',!o]];
+  const a=o.map((t,k)=>[t,k===0]);let s=(i+1)*7919;for(let k=a.length-1;k>0;k--){s=(s*48271)%2147483647;const j=s%(k+1);[a[k],a[j]]=[a[j],a[k]]}return a});
+let st={ans:{},ch:0,lv:0,cur:0},wrong=null,shown={};
+const good=i=>st.ans[i]===undefined?undefined:opts[i]?opts[i][st.ans[i]][1]:st.ans[i]===1;
+const list=()=>wrong||Q.map((_,i)=>i).filter(i=>(!st.ch||Q[i][0]===st.ch)&&(!st.lv||Q[i][1]===st.lv));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const group=(id,map,key)=>{$(id).innerHTML=Object.keys(map).map(k=>`<button data-k="${k}" id="${id}-${k}" aria-pressed="${st[key]===+k}">${map[k]}</button>`).join('')};
+function draw(focus){
+  group('fch',CH,'ch');group('flv',LV,'lv');
+  const L=list();if(!L.includes(st.cur))st.cur=L[0];
+  const i=st.cur,p=L.indexOf(i),q=Q[i],g=good(i),done=g!==undefined;
+  $('meta').textContent=`سؤال ${p+1} من ${L.length} · ${CH[q[0]]} · ${LV[q[1]]}`;
+  $('q').textContent=q[2];
+  $('o').dir=opts[i]?'ltr':'rtl';
+  $('o').innerHTML=opts[i]?opts[i].map((o,k)=>`<button data-a="${k}" ${done?'disabled':''} class="${done?(o[1]?'ok':st.ans[i]===k?'no':''):''}"><i>${'ABCD'[k]}</i><span>${o[0]}</span></button>`).join('')
+    :done||shown[i]?'':'<button data-show="1">جاوب على ورقة، وبعدين دوس هنا تشوف الإجابة النموذجية</button>';
+  const e=$('e');e.hidden=!(done||shown[i]);
+  if(!e.hidden){e.className=!opts[i]?'neutral':g?'':'bad';
+    e.innerHTML=`<strong>${!opts[i]?'الإجابة النموذجية':g?'صح':'غلط، الإجابة الصح: <bdi dir="ltr">'+opts[i].find(o=>o[1])[0]+'</bdi>'}</strong>${q[4].startsWith('<ul')||q[4].startsWith('<ol')?q[4]:'<p>'+q[4]+'</p>'}`
+      +(opts[i]?'':`<div class="nav"><button data-self="1" aria-pressed="${st.ans[i]===1}">كنت عارفها</button><button data-self="0" aria-pressed="${st.ans[i]===0}">محتاج أراجعها</button></div>`)}
+  $('prev').disabled=p===0;$('next').disabled=p===L.length-1;
+  $('s').innerHTML=L.map((x,n)=>{const r=good(x);return`<button data-q="${x}" class="${r===undefined?'':r?'ok':'no'}" aria-current="${x===i}" aria-label="سؤال ${n+1}${r===undefined?'':r?'، صح':'، غلط'}">${n+1}</button>`}).join('');
+  const r=L.map(good),y=r.filter(v=>v===true).length,z=r.filter(v=>v===false).length;
+  $('n1').textContent=y;$('n2').textContent=z;$('n3').textContent=L.length-y-z;
+  $('wrong').setAttribute('aria-pressed',!!wrong);
+  $('wrong').disabled=!wrong&&!z;$('retry').disabled=!(y+z);
+  if(focus)$('q').focus({preventScroll:false});
+  save()}
+const step=d=>{const L=list(),n=L[L.indexOf(st.cur)+d];if(n!==undefined){st.cur=n;draw(true)}};
+$('fch').onclick=$('flv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;wrong=null;st[id.startsWith('fch')?'ch':'lv']=+b.dataset.k;st.cur=list()[0];draw();$(id).focus()};
+$('o').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.show)shown[st.cur]=1;else st.ans[st.cur]=+b.dataset.a;draw();$('next').focus({preventScroll:true});$('e').scrollIntoView({block:'nearest'})};
+$('e').onclick=e=>{const b=e.target.closest('button');if(b){st.ans[st.cur]=+b.dataset.self;draw()}};
+$('s').onclick=e=>{const b=e.target.closest('button');if(b){st.cur=+b.dataset.q;draw(true)}};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+// "my mistakes": take the wrong ones in this set and clear them so they can be answered again
+$('wrong').onclick=()=>{if(wrong)wrong=null;else{wrong=list().filter(i=>good(i)===false);wrong.forEach(i=>{delete st.ans[i];delete shown[i]});st.cur=wrong[0]}draw(true)};
+$('retry').onclick=()=>{const L=list();L.forEach(i=>{delete st.ans[i];delete shown[i]});st.cur=L[0];draw(true)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0&&opts[st.cur])$('o').children[k]?.click();else if(e.key==='ArrowLeft')step(1);else if(e.key==='ArrowRight')step(-1)});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)st={...st,...s}}catch(e){}
+const start=d=>{if(d&&d.st){st=d.st;wrong=d.wrong;shown=d.shown||{}}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,wrong,shown}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
