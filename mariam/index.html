@@ -25,6 +25,10 @@ h1,h2{font-family:Ruqaa,serif;font-weight:700}
 h2{font-size:clamp(2.1rem,8vw,3.8rem);line-height:1.55;text-wrap:balance}
 p{max-width:32ch;margin-inline:auto;text-wrap:pretty}
 
+/* الأشباح: فوق لون الخلفية وتحت الكلام */
+#ghosts{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+section>*{position:relative;z-index:2}
+
 /* الظرف */
 #cover{position:fixed;inset:0;z-index:20;perspective:1600px;overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.25,1) .75s,visibility 0s 1.9s}
 #cover .back{position:absolute;inset:0;background:var(--red)}
@@ -67,16 +71,16 @@ p{max-width:32ch;margin-inline:auto;text-wrap:pretty}
 #say span{font:400 1.75rem/1.7 Ruqaa,serif}
 .pill{background:var(--red);color:var(--blush);padding:.55rem 1.9rem;border-radius:99px;font-weight:600}
 
-#much{background:var(--rose);min-height:100svh;overflow:hidden;display:grid;place-content:center;justify-items:center;isolation:isolate}
-#flood{position:absolute;inset:0;z-index:-1;color:var(--red)}
+#much{background:var(--rose);min-height:100svh;overflow:hidden;display:grid;place-content:center;justify-items:center;}
+#much #flood{position:absolute;inset:0;z-index:0;color:var(--red)}
 #flood svg,#hold svg{width:100%;height:100%;display:block}
-#hold{width:9rem;height:9rem;color:var(--blush);position:absolute;left:50%;top:50%;margin:-4.5rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:600;font-size:1.15rem;line-height:1.4;padding-bottom:1rem}
-#much h2{position:absolute;inset:12% 1.5rem auto}
-#ans{position:absolute;inset:auto 1.5rem 13%;font:700 clamp(1.8rem,7vw,3rem)/1.6 Ruqaa,serif;max-width:none}
+#much #hold{width:9rem;height:9rem;color:var(--blush);position:absolute;left:50%;top:50%;margin:-4.5rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:600;font-size:1.15rem;line-height:1.4;padding-bottom:1rem}
+#much>h2{position:absolute;inset:12% 1.5rem auto}
+#much>#ans{position:absolute;inset:auto 1.5rem 13%;font:700 clamp(1.8rem,7vw,3rem)/1.6 Ruqaa,serif;max-width:none}
 #much.lit{color:var(--blush)}
 #much.done{background:var(--red)}
 #much.done #hold,#much.done h2{visibility:hidden}
-#much.done #ans{inset:0 1.5rem;display:grid;place-content:center;font-size:clamp(2.6rem,11vw,5.5rem)}
+#much.done>#ans{inset:0 1.5rem;display:grid;place-content:center;font-size:clamp(2.6rem,11vw,5.5rem)}
 
 #letter{background:var(--red);padding-bottom:8rem}
 .paper{max-width:38rem;margin:auto;background:var(--blush);padding:clamp(2.2rem,8vw,4.5rem) clamp(1.5rem,7vw,4rem);text-align:right;border-radius:3px;box-shadow:0 24px 50px -18px #3d0416;font:400 clamp(1.55rem,6vw,2.1rem)/2.05 Ruqaa,serif}
@@ -146,6 +150,7 @@ p{max-width:32ch;margin-inline:auto;text-wrap:pretty}
 </main>
 
 <button id="mus" class="mute" aria-label="تشغيل أو إيقاف الأغنية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
+<canvas id="ghosts" aria-hidden="true"></canvas>
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <script>
@@ -218,6 +223,29 @@ function shower(n){if(calm)return;const r=Math.min(2,devicePixelRatio||1);cv.wid
     ps=ps.filter(q=>q.y<innerHeight+30);
     for(const q of ps){q.y+=(1.6+q.z*1.5)*d;q.w+=.03*d;q.a+=.012*d;cx.save();cx.translate(q.x+Math.sin(q.w)*22,q.y);cx.rotate(q.a);cx.scale(q.z*Math.cos(q.w*1.3),q.z);cx.fillStyle=q.c;cx.fill(shape);cx.restore()}
     if(ps.length)requestAnimationFrame(f);else{alive=false;cx.clearRect(0,0,innerWidth,innerHeight)}})}}
+
+/* قلوب شبحية واسمها، بتطفو في الخلفية وبتهرب من اللمس */
+(()=>{const g=$('ghosts'),c=g.getContext('2d');let W,H,gs=[],px=-999,py=-999,sy=0,prev=0;
+  const sprite=(blur,draw)=>{const o=document.createElement('canvas');o.width=o.height=320;const x=o.getContext('2d');x.translate(160,160);x.fillStyle=x.strokeStyle='#ff8ba6';x.shadowColor='#ff8ba6';x.shadowBlur=blur;draw(x);return o};
+  const full=b=>sprite(b,x=>{x.scale(10,10);const q=x.createRadialGradient(0,0,1,0,0,13);q.addColorStop(0,'#ff8ba622');q.addColorStop(1,'#ff8ba6');x.fillStyle=q;x.fill(shape)});
+  const line=sprite(26,x=>{x.scale(10,10);x.lineWidth=.45;x.stroke(shape)});
+  const setup=()=>{const r=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;g.width=W*r;g.height=H*r;c.setTransform(r,0,0,r,0,0)};
+  const start=()=>{const name=sprite(22,x=>{x.font='700 120px Ruqaa';x.textAlign='center';x.direction='rtl';x.fillText('مريم',0,30)}),kinds=[full(18),line,full(45),name];
+    setup();const n=W<700?20:34;
+    gs=Array.from({length:n},(_,i)=>{const z=.35+((i*.618)%1)*1.1;return{x:Math.random()*W,y:Math.random()*(H+240)-120,z,k:kinds[i%7==3?3:i%3],p:Math.random()*6.3,dx:0,dy:0}});
+    sy=scrollY;prev=performance.now();requestAnimationFrame(draw)};
+  function draw(now){const d=Math.min(50,now-prev)/16;prev=now;const ds=scrollY-sy;sy=scrollY;c.clearRect(0,0,W,H);
+    for(const q of gs){if(!calm)q.y-=(.16+q.z*.3)*d;q.y-=Math.max(-H,Math.min(H,ds))*q.z*.28;
+      const L=H+240;q.y=((q.y+120)%L+L)%L-120;
+      const x=q.x+(calm?0:Math.sin(now/2600+q.p)*26),a=x-px,b=q.y-py,m=Math.hypot(a,b)||1;
+      if(m<150&&!calm){q.dx+=a/m*(150-m)*.03*d;q.dy+=b/m*(150-m)*.03*d}
+      q.dx*=.96;q.dy*=.96;
+      const s=q.z*130;c.globalAlpha=.2+.16*Math.sin(now/1900+q.p*2);c.save();c.translate(x+q.dx,q.y+q.dy);c.rotate(Math.sin(now/3400+q.p)*.22);c.drawImage(q.k,-s/2,-s/2,s,s);c.restore()}
+    if(!calm||ds)requestAnimationFrame(draw);else addEventListener('scroll',()=>requestAnimationFrame(draw),{once:true})}
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},{passive:true});
+  const off=()=>{px=py=-999};addEventListener('pointerup',off);addEventListener('pointercancel',off);
+  addEventListener('resize',()=>{if(innerWidth!=W||Math.abs(innerHeight-H)>150){const w=W;setup();gs.forEach(q=>q.x*=W/w)}});
+  document.fonts.load('700 120px Ruqaa','مريم').then(start,start)})();
 
 /* الجواب يتكتب كلمة كلمة */
 let n=0;document.querySelectorAll('#paper p').forEach(p=>{const ws=p.textContent.split(' ');p.replaceChildren(...ws.flatMap(w=>{const e=document.createElement('span');e.className='w';e.textContent=w;e.style.transitionDelay=(calm?0:n++*.17)+'s';return[e,' ']}));n+=2});
