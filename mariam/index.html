@@ -28,9 +28,10 @@ p{max-width:32ch;margin-inline:auto;text-wrap:pretty}
 /* الأشباح: فوق لون الخلفية وتحت الكلام */
 #ghosts{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 section>*{position:relative;z-index:2}
+.cam>.stage{position:sticky}
 
 /* الظرف */
-#cover{position:fixed;inset:0;z-index:20;perspective:1600px;overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.25,1) .75s,visibility 0s 1.9s}
+#cover{position:fixed;inset:0;z-index:20;perspective:1600px;overflow:hidden;transform-origin:50% 56%;transition:transform 1.15s cubic-bezier(.6,0,.6,1) .4s,opacity .5s 1s,visibility 0s 1.6s}
 #cover .back{position:absolute;inset:0;background:var(--red)}
 #cover .fold{position:absolute;inset:0;background:#a20e34;clip-path:polygon(0 0,50% 52%,0 100%)}
 #cover .fold.r{clip-path:polygon(100% 0,50% 52%,100% 100%)}
@@ -40,14 +41,50 @@ section>*{position:relative;z-index:2}
 #seal svg{width:100%;height:100%;display:block;overflow:visible}
 #to{position:absolute;inset:auto 0 6%;text-align:center;color:var(--blush)}
 #to b{font:700 clamp(3rem,13vw,5rem)/1.5 Ruqaa,serif;display:block;margin-bottom:1.2rem}
-.open#cover{transform:translateY(100%);visibility:hidden}
+.open#cover{transform:scale(7);opacity:0;visibility:hidden}
 .open .flap{transform:rotateX(180deg)}
 .open #seal{transform:scale(1.7);opacity:0}
 @keyframes beat{0%,30%,100%{scale:1}10%{scale:1.09}20%{scale:1.02}}
 
-#hero{min-height:100svh;display:grid;place-content:center;background:var(--rose);overflow:hidden}
-#hero h1{font-size:clamp(8rem,42vw,23rem);line-height:1.25;color:var(--red)}
-#hero p{font-size:clamp(1.4rem,5.5vw,2.1rem);font-weight:600;line-height:1.6;margin-top:1.6rem}
+/* مشاهد الكاميرا: القسم طويل والمشهد ثابت، والنزول بيحرك الزوم */
+.cam{padding:0}
+.cam .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.cam svg,.cam canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hero{height:260vh;background:var(--rose)}
+#hero .stage,#end .stage{z-index:0;color:var(--red)}
+#hero p,#end p{position:absolute;inset:auto 1rem;top:calc(50% + min(23vw,8.5rem));max-width:none;color:var(--wine);font-size:clamp(1.4rem,5.5vw,2.1rem);font-weight:600;line-height:1.6}
+#end{height:240vh;background:var(--rose)}
+#end p{top:auto;bottom:calc(53% + min(74vw,80vh,780px)*.385);font:700 clamp(2.2rem,9vw,4rem)/1.5 Ruqaa,serif;color:var(--red)}
+#sky{height:480vh;background:#1c0412}
+#sky .stage{background:radial-gradient(circle at 50% 110%,#6b0f33,#2f0719 45%,#1c0412 80%);color:var(--blush)}
+#sky p{position:absolute;inset:auto 1.5rem 9%;max-width:none;font:400 clamp(1.7rem,6.5vw,2.8rem)/1.6 Ruqaa,serif;opacity:0;text-shadow:0 0 16px #1c0412,0 0 8px #1c0412}
+
+#notes{background:var(--blush)}
+.envs{display:grid;grid-template-columns:repeat(2,minmax(0,13rem));justify-content:center;gap:2.2rem 1.4rem;margin-top:2.6rem}
+@media(min-width:900px){.envs{grid-template-columns:repeat(4,13rem)}}
+.env{font-weight:600;line-height:1.5;padding:0;display:block;align-self:start;width:100%}
+.env i{display:block;position:relative;aspect-ratio:3/2;background:var(--red);margin-bottom:.8rem;perspective:500px;border-radius:4px;transition:scale .25s}
+.env:hover i{scale:1.05}
+.env i::before,.env i::after{content:"";position:absolute;inset:0;border-radius:4px}
+.env i::before{background:#a20e34;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:1}
+.env i::after{background:#c81a47;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .4s;z-index:2}
+.env svg{position:absolute;z-index:3;width:24%;left:38%;top:44%;color:var(--blush);transition:opacity .2s}
+.env.o i::after{transform:rotateX(180deg)}.env.o svg{opacity:0}
+.env.lock i{background:var(--wine)}.env.lock i::before{background:#4a071c}.env.lock i::after{background:#741231}
+.env.no i{animation:no .45s}
+@keyframes no{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.env small{display:block;font-size:1rem;font-weight:400}
+
+/* القلب اللي بيزوّم ويملا الشاشة */
+#zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:var(--blush);overflow:hidden}
+#zoom::backdrop{background:none}
+#zoom svg{position:absolute;inset:0;width:100%;height:100%}
+#zin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2rem;padding:1.5rem;text-align:center;opacity:0;scale:.6;transition:opacity .3s,scale .5s cubic-bezier(.2,.9,.3,1.2)}
+#zoom.in #zin{opacity:1;scale:1}
+#zin b{font-weight:600}
+#zin p{font:700 clamp(2rem,8vw,3.6rem)/1.65 Ruqaa,serif;max-width:20ch}
+#zin button{background:var(--blush);color:var(--red);margin-top:1rem}
 #petals{position:fixed;inset:0;width:100%;height:100%;z-index:21;pointer-events:none}
 
 #since{background:var(--red);color:var(--blush)}
@@ -55,7 +92,7 @@ section>*{position:relative;z-index:2}
 #unit{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:600;line-height:1.5}
 #secs{font-variant-numeric:tabular-nums;margin-top:1.2rem}
 
-#song{background:var(--red);color:var(--blush);padding-top:0}
+#song{background:var(--red);color:var(--blush);}
 #song .frame{width:min(100%,30rem);aspect-ratio:16/9;margin:1.4rem auto 0;border-radius:14px;overflow:hidden;background:var(--wine)}
 #song iframe{width:100%;height:100%;border:0;display:block}
 #song a{color:inherit}
@@ -66,9 +103,7 @@ section>*{position:relative;z-index:2}
 #heart use:nth-child(3n){fill:#d32a55}#heart use:nth-child(5n){fill:#f0768f}
 #heart use.next{fill:none;stroke:#e8456b;stroke-width:.9;opacity:.6}
 #heart use.on{fill:var(--wine)}
-#say{min-height:8.5rem;margin-top:1.4rem}
-#say b{font-weight:600;color:var(--red);display:block}
-#say span{font:400 1.75rem/1.7 Ruqaa,serif}
+
 .pill{background:var(--red);color:var(--blush);padding:.55rem 1.9rem;border-radius:99px;font-weight:600}
 
 #much{background:var(--rose);min-height:100svh;overflow:hidden;display:grid;place-content:center;justify-items:center;}
@@ -89,12 +124,11 @@ section>*{position:relative;z-index:2}
 .paper .by{margin:1.6rem 0 0;text-align:left;font-weight:700;color:var(--red)}
 .w{opacity:0;transition:opacity .7s}
 .go .w{opacity:1}
-#letter .last{color:var(--blush);font:700 clamp(2.6rem,11vw,5rem)/1.6 Ruqaa,serif;max-width:none;margin-top:4.5rem}
 
 #mus{position:fixed;left:1rem;bottom:1rem;z-index:15;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--wine);color:var(--blush);display:grid;place-items:center;box-shadow:0 4px 14px #5e0a2455}
 #mus svg{width:1.5rem}
 #mus .off{display:none}#mus.mute .off{display:block}#mus.mute .onn{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}#hero,#sky,#end{height:100vh}}
 </style>
 </head>
 <body class="shut">
@@ -108,7 +142,7 @@ section>*{position:relative;z-index:2}
 </div>
 
 <main>
-<section id="hero"><h1>مريم</h1><p>إنتي أغلى حاجة عندي</p></section>
+<section id="hero" class="cam"><div class="stage"><h1 class="vh">مريم</h1><svg aria-hidden="true"><path id="nm1" fill="currentColor"/></svg><p id="hp">إنتي أغلى حاجة عندي</p></div></section>
 
 <section id="since">
   <h2>يوم ٩ أكتوبر اتكلمنا لأول مرة</h2>
@@ -116,6 +150,8 @@ section>*{position:relative;z-index:2}
   <span id="days"></span><div id="unit"></div>
   <p id="secs"></p>
 </section>
+
+<section id="sky" class="cam"><div class="stage"><canvas id="stars" aria-hidden="true"></canvas><p id="s1">دي السما فوق أسوان ليلة ٩ أكتوبر</p><p id="s2">والنجوم سابت مكانها عشان تكتب اسمك</p></div></section>
 
 <section id="song">
   <p>والأغنية دي بتقول اللي في قلبي ليكي</p>
@@ -126,8 +162,7 @@ section>*{position:relative;z-index:2}
   <h2>كل قلب هنا يوم عدّى وإنتي معايا</h2>
   <p>دوسي على أي قلب. وكل يوم جديد هيزيد قلب.</p>
   <svg id="heart" aria-hidden="true"></svg>
-  <p id="say" aria-live="polite"></p>
-  <button class="pill" id="other">قلب تاني</button>
+  <button class="pill" id="other">اختاريلي قلب</button>
 </section>
 
 <section id="much">
@@ -135,6 +170,11 @@ section>*{position:relative;z-index:2}
   <div id="flood" aria-hidden="true"><svg><use id="fh" href="#h" fill="currentColor"/></svg></div>
   <button id="hold">دوسي<br>ومتسيبيش</button>
   <p id="ans" aria-live="polite"></p>
+</section>
+
+<section id="notes">
+  <h2>جوابات ليكي، كل واحد له وقته</h2>
+  <div class="envs" id="envs"></div>
 </section>
 
 <section id="letter">
@@ -145,9 +185,12 @@ section>*{position:relative;z-index:2}
     <p>وبدعي إننا نكمل سوا طول العمر، وربنا يكمل لنا على خير.</p>
     <p class="by">أحمد</p>
   </div>
-  <p class="last">بحبك يا مريم</p>
 </section>
+
+<section id="end" class="cam"><div class="stage"><svg aria-hidden="true"><path id="nm2" fill="currentColor"/></svg><p id="ep">بحبك يا<span class="vh"> مريم</span></p></div></section>
 </main>
+
+<dialog id="zoom" aria-labelledby="zt"><svg aria-hidden="true"><use id="zh" href="#h"/></svg><div id="zin"><b id="zt"></b><p id="zp"></p><button class="pill" id="zb">ارجعي</button></div></dialog>
 
 <button id="mus" class="mute" aria-label="تشغيل أو إيقاف الأغنية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button>
 <canvas id="ghosts" aria-hidden="true"></canvas>
@@ -155,8 +198,14 @@ section>*{position:relative;z-index:2}
 
 <script>
 /* ===== اللي ممكن تغيّره ===== */
-const YEAR = 2026;              // سنة أول يوم اتكلمتوا فيه (٩ أكتوبر)
+const YEAR = 2026;                // سنة أول يوم اتكلمتوا فيه (٩ أكتوبر)
 const SONG = 'H9MUAiBeb3w';     // كود الأغنية من لينك يوتيوب
+const NOTES = [                 // الجوابات المقفولة: [امتى تتفتح، الكلام]
+  ['لما أوحشك','وإنتي كمان بتوحشيني أكتر ما إنتي متخيلة. ابعتيلي "وحشتني" بس، وهتفرّحي يومي كله.'],
+  ['لما تزعلي مني','حقك عليا. زعلك غالي عندي أوي. قوليلي إيه اللي مضايقك، وهسمعك للآخر.'],
+  ['لما يومك يبقى صعب','خدي نفس. اليوم ده هيعدّي، وأنا في ضهرك وبدعيلك.'],
+  ['يوم ٩ أكتوبر الجاي','كل سنة وإحنا سوا يا مريم. لسه بحبك زي أول يوم، وأكتر.','2027-10-09'],
+];
 /* ============================ */
 const $=id=>document.getElementById(id), DAY=864e5, HP='#h';
 const start=new Date(YEAR,9,9), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -182,16 +231,68 @@ const els=pts.map(([x,y],i)=>{const u=document.createElementNS(NS,'use');u.setAt
   if(i>=count)u.setAttribute('class','next');map.append(u);return u});
 const lines=['وجودك بيفرق في يومي كله','ربنا يخليكي ليا','بحبك أكتر من اللي بعرف أقوله','إنتي أحلى حاجة حصلت لي','حتى وأنا مشغول، إنتي في بالي','نفسي أكمل عمري كله معاكي','ضحكتك بتهوّن عليا أي تعب','كل ما أدعي، بدعي بيكي','مفيش حد في مكانتك عندي','بحمد ربنا عليكي','إنتي راحتي بعد أي يوم طويل','اليوم اللي فيه إنتي يوم حلو','قلبي اختارك ومبسوط باختياره','بكرة أحلى عشان إنتي فيه'];
 const df=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const W=()=>innerWidth,H=()=>innerHeight,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>x*x*(3-2*x),mix=(a,b,x)=>a+(b-a)*x;
+/* زوم جوه قلب لحد ما يملا الشاشة، وزوم أوت لما ترجع */
+const dlg=$('zoom');let back=null,busy=false;
+function fly(x,y,s0,dir,then){busy=true;const s1=Math.hypot(W(),H())/6,T=calm?1:850,t0=performance.now();
+  (function f(n){let e=clamp((n-t0)/T);const k=ease(dir>0?e:1-e);
+    $('zh').setAttribute('transform',`translate(${mix(x,W()/2,k)} ${mix(y,H()/2,k)}) scale(${Math.exp(mix(Math.log(s0),Math.log(s1),k))})`);
+    if(e<1)requestAnimationFrame(f);else{busy=false;then()}})(t0)}
+function zoomIn(el,color,title,text,done){if(busy||dlg.open)return;const at=()=>{const b=el.getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2,Math.max(1,b.width/20)]};
+  $('zh').style.fill=color;$('zt').textContent=title;$('zp').textContent=text;dlg.showModal();
+  back=()=>{if(busy)return;dlg.classList.remove('in');const[x,y,s]=at();fly(x,y,s,-1,()=>{dlg.close();done&&done()})};
+  const[x,y,s]=at();fly(x,y,s,1,()=>dlg.classList.add('in'))}
+$('zb').onclick=()=>back();dlg.addEventListener('cancel',e=>{e.preventDefault();back()});
 let cur=-1;
-function pick(i){if(cur>=0)els[cur].classList.remove('on');let d,t;
+function pick(i){if(busy)return;if(cur>=0)els[cur].classList.remove('on');let d,t;
   if(i>=count){cur=-1;d='يوم لسه جاي';t='وهنعيشه سوا إن شاء الله'}
   else{cur=i;els[i].classList.add('on');d=df.format(new Date(YEAR,9,9+i));
     t=i==0?'أول يوم اتكلمنا فيه':i==total?'النهارده، وبحبك أكتر من امبارح':lines[(i*5)%lines.length]}
-  const b=document.createElement('b'),p=document.createElement('span');b.textContent=d;p.textContent=t;$('say').replaceChildren(b,p)}
+  zoomIn(els[i],'#b3123b',d,t)}
 map.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
   let b=0,m=1e9;pts.forEach(([x,y],i)=>{const q=(x*k-p.x)**2+(-y*k-p.y)**2;if(q<m){m=q;b=i}});if(m<(s*k)**2)pick(b)};
 $('other').onclick=()=>{let i;do i=Math.floor(Math.random()*count);while(i==cur);pick(i)};
-pick(0);
+
+/* الجوابات */
+const HS='<svg viewBox="-12 -11 24 22" aria-hidden="true"><use href="#h" fill="currentColor"/></svg>';
+NOTES.forEach(([when,text,date])=>{const b=document.createElement('button');b.className='env';b.innerHTML='<i>'+HS+'</i><span>افتحيه '+when+'</span><small aria-live="polite"></small>';
+  const[yy,mm,dd]=(date||'2000-1-1').split('-').map(Number),left=()=>Math.round((new Date(yy,mm-1,dd)-midnight(new Date()))/DAY);
+  if(left()>0)b.classList.add('lock');
+  b.onclick=()=>{if(busy)return;const n=left();if(n>0){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');b.lastChild.textContent='لسه بدري، فاضل '+nf.format(n)+((n%100>=3&&n%100<=10)?' أيام':' يوم');return}
+    b.classList.remove('lock');b.classList.add('o');setTimeout(()=>zoomIn(b.querySelector('svg'),'#b3123b',when,text,()=>b.classList.remove('o')),calm?0:380)};
+  $('envs').append(b)});
+
+/* الكاميرا: زوم جوه اسمها، السما، وزوم أوت في الآخر */
+const NAME="M475 -458Q480 -487 464 -499Q448 -511 415 -511Q411 -511 410 -511Q408 -511 404 -511Q377 -511 360 -506Q342 -504 329 -490Q322 -483 315 -472Q308 -461 301 -446L267 -370Q238 -361 208 -353Q178 -345 150 -335Q111 -322 83 -306Q55 -291 33 -258Q16 -218 4 -167Q-8 -116 -8 -60Q-7 -4 0 46Q6 96 17 143Q28 189 38 238Q47 286 54 337Q55 347 64 347Q74 347 77 339Q86 308 90 276Q94 245 94 211Q94 194 93 176Q92 159 90 143L50 -110Q49 -113 49 -116Q49 -118 49 -120Q49 -121 49 -122Q49 -137 58 -146Q84 -169 120 -184Q155 -199 195 -207Q261 -221 320 -252Q378 -282 416 -324Q439 -350 452 -384Q466 -417 475 -458ZM731 -366 788 -479Q793 -487 788 -492Q783 -498 776 -496Q731 -487 686 -478Q640 -470 593 -462Q591 -461 588 -460Q585 -458 584 -456L528 -342Q524 -335 528 -330Q533 -324 540 -325Q586 -333 632 -342Q677 -351 723 -359Q729 -362 731 -366ZM574 -555 595 -556Q603 -577 612 -597Q621 -617 631 -640Q636 -651 640 -663Q643 -675 643 -688Q643 -716 621 -729Q595 -745 565 -745Q551 -745 539 -741Q527 -737 516 -732Q464 -704 426 -656Q387 -608 359 -555Q347 -533 336 -511Q325 -489 315 -469Q313 -464 306 -448Q298 -432 296 -418Q293 -404 306 -404H323Q331 -404 333 -409Q346 -429 359 -448Q372 -468 386 -489V-488Q403 -511 420 -531Q437 -551 455 -567Q463 -575 472 -580Q482 -586 490 -590Q520 -604 539 -597Q558 -590 574 -555ZM1059 -160Q1065 -193 1036 -198Q1018 -202 1007 -186Q992 -169 970 -163Q901 -145 826 -133Q787 -127 751 -118Q715 -108 681 -96Q653 -83 674 -63Q684 -56 706 -48Q728 -40 754 -32Q780 -23 802 -17Q824 -11 834 -9Q864 -3 887 -3Q897 -3 906 -4Q916 -5 925 -7Q972 -19 1000 -73Q1009 -90 1020 -107Q1030 -124 1043 -136Q1056 -143 1059 -160ZM1005 -104Q1019 -104 1032 -123Q1048 -137 1064 -146Q1081 -154 1102 -164Q1142 -181 1186 -196Q1229 -211 1268 -230Q1352 -272 1395 -348Q1403 -364 1408 -384Q1413 -405 1418 -427Q1428 -480 1359 -480Q1355 -480 1354 -480Q1352 -480 1348 -480Q1321 -480 1304 -476Q1283 -475 1269 -454Q1255 -434 1246 -415L1212 -338Q1192 -331 1176 -326Q1160 -321 1141 -315Q1122 -309 1098 -300Q1075 -292 1054 -280Q1034 -269 1025 -253Q1015 -237 1008 -216Q1002 -196 993 -176Q987 -168 982 -160Q977 -151 977 -139Q977 -127 985 -116Q993 -104 1005 -104Z",BOX=[-8.0, -745.0, 1419.1388888888891, 347.0],PT=[374.6, -409.6, 82.0];
+const LINES=[[[-0.0765,-0.2526],[-0.0616,-0.2877],[-0.047,-0.3229],[-0.048,-0.3601],[-0.0794,-0.3801],[-0.117,-0.3797],[-0.1509,-0.3625],[-0.1802,-0.3381],[-0.2049,-0.309],[-0.2266,-0.2776],[-0.2455,-0.2445],[-0.263,-0.2106],[-0.2815,-0.1772],[-0.2972,-0.1425],[-0.3201,-0.1159],[-0.3569,-0.1056],[-0.3932,-0.094],[-0.4284,-0.0794],[-0.459,-0.057],[-0.4779,-0.0243],[-0.4891,0.0121],[-0.4967,0.0495],[-0.4999,0.0875],[-0.499,0.1257],[-0.4957,0.1637],[-0.4902,0.2015],[-0.4827,0.2389],[-0.4742,0.2761],[-0.4667,0.3135],[-0.4602,0.3511],[-0.4472,0.3824],[-0.4338,0.3487],[-0.4292,0.3109],[-0.4288,0.2727],[-0.4321,0.2347],[-0.4381,0.197],[-0.444,0.1593],[-0.45,0.1216],[-0.456,0.0839],[-0.459,0.0462],[-0.4315,0.021],[-0.3968,0.0051],[-0.3601,-0.0051],[-0.3232,-0.0148],[-0.2876,-0.0285],[-0.2538,-0.0462],[-0.2228,-0.0684],[-0.1963,-0.0957],[-0.1775,-0.1288],[-0.1655,-0.1651],[-0.163,-0.2024],[-0.1957,-0.2183],[-0.1974,-0.2358],[-0.1703,-0.2626],[-0.1362,-0.2793],[-0.1026,-0.2674]],[[0.0583,-0.1971],[0.0304,-0.2044],[-0.0068,-0.1972],[-0.044,-0.1904],[-0.081,-0.1832],[-0.0995,-0.1509],[-0.1162,-0.1169],[-0.1153,-0.0884],[-0.0781,-0.0952],[-0.0409,-0.1024],[-0.0037,-0.1093],[0.0242,-0.1296],[0.0412,-0.1634]],[[0.2241,0.0591],[0.2545,0.036],[0.2894,0.0197],[0.3254,0.0059],[0.3616,-0.0073],[0.3967,-0.0231],[0.4294,-0.0434],[0.4578,-0.0694],[0.4807,-0.1003],[0.4937,-0.1364],[0.4995,-0.1742],[0.4712,-0.196],[0.4328,-0.1962],[0.3978,-0.183],[0.3781,-0.15],[0.3625,-0.1147],[0.3363,-0.0911],[0.2996,-0.0795],[0.2633,-0.0664],[0.2305,-0.0467],[0.2125,-0.0129],[0.196,0.021],[0.1591,0.0317],[0.1214,0.0397],[0.0835,0.0464],[0.0456,0.0537],[0.0084,0.0638],[-0.0265,0.0788],[-0.0045,0.104],[0.0319,0.1167],[0.0687,0.1278],[0.1064,0.1359],[0.1448,0.1361],[0.18,0.1215],[0.2043,0.092]]];
+const SKY=[0.358,-0.23,0.0,0.261,0.151,0.8,0.837,0.494,1.1,-0.26,0.591,1.2,0.087,-0.24,1.2,0.621,0.665,1.6,-0.107,0.79,1.7,0.436,-0.882,1.8,-0.541,-0.585,1.8,0.495,0.636,1.8,0.571,-0.771,1.9,0.582,0.745,1.9,0.129,0.9,1.9,-0.01,-0.73,2.0,-0.683,-0.189,2.0,-0.574,0.422,2.0,0.425,0.542,2.0,-0.488,-0.251,2.1,-0.39,-0.119,2.1,-0.193,0.789,2.1,0.222,-0.736,2.1,0.616,0.011,2.1,-0.631,-0.482,2.1,-0.532,-0.391,2.1,-0.285,-0.494,2.1,0.787,-0.348,2.2,0.135,-0.189,2.2,0.475,-0.829,2.2,-0.298,-0.44,2.2,0.353,-0.401,2.2,-0.238,-0.443,2.3,0.749,0.62,2.3,0.853,-0.466,2.4,-0.053,0.157,2.4,0.589,0.692,2.4,-0.468,0.736,2.4,0.737,0.36,2.4,-0.241,-0.067,2.4,0.009,-0.428,2.5,0.09,-0.113,2.5,-0.267,0.077,2.5,-0.923,-0.023,2.5,0.831,0.259,2.5,0.919,0.374,2.6,0.399,0.587,2.6,0.92,-0.063,2.6,-0.672,-0.138,2.6,-0.321,-0.515,2.7,0.627,0.668,2.7,0.271,0.13,2.7,0.515,0.578,2.7,0.36,-0.587,2.7,0.883,0.132,2.7,0.618,0.119,2.8,0.66,-0.034,2.8,0.723,-0.185,2.8,0.383,-0.435,2.8,0.629,-0.285,2.8,0.504,0.524,2.8,0.813,0.524,2.8,-0.448,0.037,2.8,-0.785,-0.49,2.8,-0.862,-0.388,2.9,-0.064,0.446,2.9,0.198,-0.257,2.9,-0.109,0.939,2.9,0.39,0.483,2.9,-0.688,-0.573,2.9,-0.019,0.33,2.9,0.862,0.477,2.9,-0.482,-0.58,2.9,-0.187,-0.082,2.9,-0.117,0.268,3.0,0.556,0.582,3.0,0.376,0.072,3.0,0.57,0.707,3.0,-0.603,-0.323,3.0,-0.078,0.683,3.0,0.253,-0.706,3.0,0.725,0.675,3.0,-0.579,-0.603,3.0,-0.653,-0.747,3.0,0.723,-0.605,3.0,0.186,0.427,3.0,0.278,-0.073,3.0,0.149,-0.513,3.1,0.505,0.665,3.1,0.118,0.793,3.1,0.606,-0.16,3.1,0.528,-0.294,3.2,0.28,-0.575,3.2,0.452,0.548,3.2,0.578,0.666,3.2,0.724,0.008,3.2,-0.089,-0.614,3.2,0.029,-0.069,3.2,-0.004,-0.516,3.2,0.527,0.242,3.2,0.874,0.152,3.2,0.211,0.267,3.2,0.337,-0.146,3.2,-0.451,-0.166,3.3,-0.26,0.434,3.3,0.692,0.496,3.3,0.425,-0.645,3.3,-0.65,-0.456,3.3,-0.543,0.794,3.3,0.39,0.561,3.3,0.596,0.313,3.3,0.642,0.75,3.3,-0.312,-0.571,3.4,0.338,0.206,3.4,-0.071,-0.383,3.4,-0.618,0.75,3.4,-0.21,0.135,3.4,0.056,-0.422,3.4,-0.613,-0.239,3.4,0.521,-0.155,3.4,0.4,0.291,3.4,-0.647,0.307,3.5,-0.299,-0.46,3.5,0.746,-0.461,3.5,-0.879,0.02,3.5,0.566,-0.361,3.5,-0.749,0.36,3.5,-0.197,0.84,3.5,0.443,0.781,3.5,0.676,-0.556,3.5,-0.103,-0.48,3.5,-0.214,-0.022,3.5,0.226,0.035,3.5,-0.127,0.195,3.5,0.354,-0.16,3.5,0.424,0.48,3.5,0.659,0.373,3.5,0.949,0.094,3.5,0.159,-0.586,3.5,-0.505,0.32,3.6,0.724,0.675,3.6,0.826,-0.534,3.6,0.195,0.401,3.6,-0.439,-0.42,3.6,-0.689,0.269,3.6,-0.949,-0.137,3.6,-0.738,-0.305,3.6,-0.865,-0.392,3.6,-0.646,-0.041,3.6,-0.2,-0.224,3.6,0.128,0.101,3.6,-0.182,0.261,3.6,0.469,0.835,3.6,0.859,-0.185,3.6,0.774,-0.39,3.7,0.064,0.918,3.7,0.355,-0.773,3.7,-0.301,0.492,3.7,0.257,0.041,3.7,-0.312,-0.41,3.7,-0.044,0.453,3.7,-0.317,0.208,3.7,0.488,-0.161,3.7,0.251,0.181,3.7,0.541,0.08,3.7,0.914,-0.024,3.7,-0.858,-0.382,3.7,0.041,-0.221,3.7,-0.949,-0.152,3.7,-0.254,0.34,3.7,0.316,-0.457,3.7,-0.769,0.275,3.7,0.023,-0.155,3.7,0.757,-0.169,3.7,0.611,0.147,3.8,-0.121,-0.301,3.8,0.203,-0.336,3.8,0.404,0.49,3.8,-0.647,-0.568,3.8,-0.443,-0.577,3.8,-0.105,-0.018,3.8,-0.005,0.517,3.8,0.122,0.086,3.8,0.109,0.371,3.8,-0.588,-0.519,3.8,0.139,-0.263,3.8,0.217,-0.361,3.8,0.917,-0.14,3.8,-0.255,-0.289,3.8,0.777,-0.327,3.8,-0.773,0.083,3.8,0.173,-0.915,3.8,0.419,-0.362,3.8,0.821,0.072,3.8,-0.769,-0.472,3.8,0.1,-0.527,3.8,0.469,-0.145,3.8,0.55,0.465,3.8,0.229,-0.862,3.9,0.46,-0.05,3.9,0.491,0.315,3.9,0.835,-0.169,3.9,-0.445,-0.268,3.9,-0.162,0.278,3.9,0.447,-0.251,3.9,-0.857,-0.388,3.9,0.264,0.241,3.9,-0.678,-0.118,3.9,-0.411,0.778,3.9,-0.266,0.771,3.9,-0.951,0.186,3.9,0.202,-0.141,3.9,0.53,-0.468,3.9,0.026,0.209,3.9,0.357,0.449,3.9,0.597,-0.25,3.9,-0.483,-0.559,3.9,-0.462,0.753,3.9,0.575,0.155,3.9,0.914,0.389,3.9,0.059,-0.192,3.9,-0.219,-0.641,4.0,-0.592,-0.652,4.0,-0.34,0.477,4.0,0.133,-0.273,4.0,0.311,0.762,4.0,0.318,0.717,4.0,-0.207,-0.009,4.0,-0.165,0.751,4.0,-0.742,-0.539,4.0,-0.018,-0.239,4.0,-0.79,0.424,4.0,-0.236,0.921,4.0,0.475,-0.827,4.0,0.901,0.373,4.0,-0.429,-0.446,4.0,0.133,-0.077,4.0,0.41,-0.593,4.0,0.389,0.054,4.0,0.414,0.299,4.0,-0.626,-0.323,4.0,-0.429,0.144,4.0,-0.406,-0.795,4.0,0.142,0.137,4.0,0.563,0.164,4.0,-0.201,0.26,4.0,0.538,-0.706,4.0,-0.532,-0.558,4.0,-0.245,0.409,4.0,-0.098,-0.39,4.1,-0.88,0.068,4.1,-0.5,-0.099,4.1,0.008,0.048,4.1,0.055,0.459,4.1,0.298,-0.273,4.1,0.834,-0.215,4.1,-0.514,-0.515,4.1,-0.497,-0.345,4.1,0.358,0.701,4.1,0.423,0.82,4.1,-0.221,0.857,4.1,0.363,0.684,4.1,-0.585,-0.669,4.1,-0.166,0.754,4.1,0.094,0.566,4.1,0.234,0.732,4.1,-0.378,0.17,4.1,0.111,0.547,4.1,-0.934,-0.206,4.1,-0.862,-0.384,4.1,-0.113,-0.158,4.1,-0.049,-0.018,4.1,0.744,-0.404,4.1,0.746,-0.305,4.1,-0.269,-0.267,4.2,0.51,-0.287,4.2,0.681,0.486,4.2,0.924,0.237,4.2,-0.241,-0.497,4.2,-0.15,0.35,4.2,-0.214,0.564,4.2,-0.08,-0.371,4.2,0.621,-0.695,4.2,0.41,-0.018,4.2,-0.252,0.625,4.2,-0.223,0.119,4.2,0.548,-0.41,4.2,-0.414,-0.656,4.2,-0.002,0.994,4.2,0.075,-0.438,4.2,0.102,-0.697,4.2,-0.636,-0.425,4.2,-0.316,0.316,4.2,0.017,-0.17,4.2,0.094,-0.077,4.2,0.171,-0.574,4.2,0.331,-0.196,4.2,0.455,0.28,4.2,0.859,0.369,4.2,-0.041,-0.281,4.2,-0.028,-0.386,4.2,0.374,0.674,4.2,0.557,-0.473,4.2,-0.921,0.279,4.2,-0.321,0.351,4.2,-0.043,-0.708,4.2,0.648,0.342,4.2,-0.69,-0.672,4.2,-0.556,-0.664,4.2,-0.029,-0.412,4.2,0.198,-0.754,4.2,-0.706,0.019,4.3,-0.408,-0.374,4.3,-0.324,-0.784,4.3,-0.05,-0.453,4.3,0.514,-0.069,4.3,0.606,0.686,4.3,-0.85,-0.079,4.3,-0.599,0.082,4.3,-0.344,0.167,4.3,0.103,0.085,4.3,0.308,0.766,4.3,-0.261,0.751,4.3,-0.105,-0.106,4.3,0.007,-0.829,4.3,0.008,0.455,4.3,0.115,-0.371,4.3,0.665,0.565,4.3,-0.269,-0.254,4.3,-0.184,0.625,4.3,-0.12,0.42,4.3,0.168,-0.708,4.3,0.849,0.344,4.3,-0.855,-0.387,4.3,-0.817,-0.03,4.3,-0.599,0.565,4.3,0.196,0.401,4.3,0.134,0.276,4.3,0.69,-0.482,4.3,0.912,0.392,4.3,-0.57,-0.594,4.3,0.707,0.328,4.3,0.407,-0.215,4.3,0.707,0.515,4.3,-0.457,-0.148,4.3,-0.432,-0.195,4.3,-0.348,-0.454,4.3,-0.123,-0.272,4.3,-0.052,0.074,4.3,0.348,-0.211,4.3,0.413,0.01,4.3,0.665,0.108,4.3,-0.842,-0.256,4.3,-0.055,0.634,4.3,0.04,-0.712,4.3,0.28,-0.195,4.3,-0.908,-0.406,4.4,-0.778,-0.013,4.4,-0.568,-0.582,4.4,0.31,0.262,4.4,-0.453,0.295,4.4,0.233,0.657,4.4,0.5,-0.053,4.4,-0.349,0.482,4.4,-0.343,0.683,4.4,0.052,-0.602,4.4,-0.343,-0.706,4.4,0.012,0.862,4.4,0.275,0.05,4.4,0.277,0.043,4.4,0.702,0.441,4.4,0.73,-0.007,4.4,-0.527,-0.099,4.4,-0.074,0.879,4.4,-0.327,0.351,4.4,-0.315,0.623,4.4,-0.081,-0.583,4.4,0.016,-0.12,4.4,0.482,-0.171,4.4,0.564,-0.155,4.4,-0.304,-0.025,4.4,-0.103,-0.32,4.4,0.575,0.176,4.4,0.91,-0.073,4.4,-0.507,-0.774,4.4,0.108,0.321,4.4,0.112,0.096,4.4,0.144,-0.099,4.4,0.233,0.571,4.4,0.282,-0.208,4.4,-0.562,0.098,4.4,-0.49,0.446,4.4,-0.367,-0.913,4.4,0.292,-0.037,4.4,-0.709,0.071,4.5,0.113,-0.57,4.5,0.309,0.161,4.5,0.841,0.419,4.5,-0.292,-0.63,4.5,-0.242,0.629,4.5,-0.922,0.353,4.5,-0.772,-0.385,4.5,-0.109,0.707,4.5,0.029,0.156,4.5,0.832,-0.52,4.5,-0.362,-0.36,4.5,-0.291,0.522,4.5,-0.279,0.207,4.5,0.866,0.391,4.5,-0.399,0.405,4.5,-0.389,0.214,4.5,-0.236,-0.63,4.5,-0.046,-0.053,4.5,0.051,0.545,4.5,0.197,-0.316,4.5,-0.152,-0.237,4.5,-0.12,0.633,4.5,-0.105,-0.179,4.5,-0.011,0.51,4.5,0.045,0.394,4.5,0.17,-0.052,4.5,-0.525,-0.191,4.5,-0.378,-0.213,4.5,-0.228,-0.417,4.5,-0.113,0.992,4.5,-0.035,0.484,4.5,0.094,-0.498,4.5,0.096,0.845,4.5,0.836,-0.249,4.5,-0.718,-0.324,4.5,-0.135,-0.221,4.5,-0.012,0.005,4.5,0.063,-0.375,4.5,0.358,0.427,4.5,0.482,0.782,4.5,0.83,-0.417,4.5,-0.417,-0.289,4.5,-0.198,-0.307,4.5,0.085,-0.141,4.5,0.539,-0.728,4.5,0.614,0.543,4.5,0.684,0.228,4.5,-0.337,0.093,4.5,-0.282,0.142,4.5,0.014,-0.956,4.5,0.25,0.564,4.5,0.93,-0.354,4.5,-0.459,0.431,4.5,-0.428,-0.651,4.5,-0.117,-0.843,4.5,-0.11,-0.29,4.5,-0.109,-0.256,4.5,-0.017,-0.525,4.5,0.555,0.557,4.5,0.868,0.454,4.5,-0.67,-0.393,4.6,0.036,-0.263,4.6,0.081,-0.036,4.6,0.564,0.792,4.6,0.191,-0.603,4.6,0.231,-0.019,4.6,0.359,0.715,4.6,0.381,-0.036,4.6,0.78,-0.099,4.6,0.855,0.445,4.6,-0.292,-0.027,4.6,0.346,-0.79,4.6,0.656,0.277,4.6,-0.487,0.784,4.6,-0.406,0.566,4.6,-0.262,-0.723,4.6,0.309,0.534,4.6,0.34,-0.234,4.6,0.767,-0.311,4.6,-0.559,-0.686,4.6,0.151,-0.489,4.6,0.602,-0.477,4.6,-0.749,0.088,4.6,-0.649,-0.475,4.6,-0.462,0.29,4.6,-0.367,-0.233,4.6,0.117,-0.13,4.6,-0.298,-0.479,4.6,0.419,0.179,4.6,0.443,0.736,4.6,0.587,0.237,4.6,0.855,0.217,4.6,-0.804,-0.252,4.6,-0.379,-0.066,4.6,0.223,-0.439,4.6,0.337,-0.711,4.6,0.488,-0.798,4.6,-0.181,-0.31,4.6,-0.129,-0.316,4.6,0.134,0.099,4.6,0.338,0.239,4.6,0.52,-0.296,4.6,0.543,0.09,4.6,0.68,-0.445,4.6,0.795,0.274,4.6,-0.723,-0.298,4.7,-0.764,0.282,4.7,-0.571,-0.086,4.7,0.206,-0.057,4.7,0.525,0.318,4.7,0.529,0.542,4.7,0.561,0.571,4.7,-0.693,-0.615,4.7,-0.559,-0.131,4.7,-0.549,-0.591,4.7,0.066,0.626,4.7,0.118,-0.526,4.7,0.339,-0.234,4.7,0.51,0.39,4.7,0.537,-0.013,4.7,-0.782,0.544,4.7,-0.633,-0.453,4.7,-0.338,-0.514,4.7,-0.227,0.47,4.7,-0.037,0.355,4.7,0.252,-0.093,4.7,0.57,-0.798,4.7,-0.336,0.74,4.7,-0.083,0.899,4.7,-0.031,-0.302,4.7,-0.369,0.484,4.7,-0.029,-0.674,4.7,0.041,0.155,4.7,0.254,0.554,4.7,0.471,0.329,4.7,-0.892,-0.088,4.7,-0.301,0.507,4.7,0.02,0.625,4.7,0.252,0.157,4.7,-0.244,-0.582,4.7,-0.051,0.477,4.7,0.552,-0.492,4.7,0.704,0.158,4.7,-0.483,-0.497,4.7,0.094,0.366,4.7,0.641,-0.39,4.7,-0.887,0.312,4.7,-0.558,-0.168,4.7,-0.335,-0.673,4.7,-0.334,0.774,4.7,-0.3,-0.413,4.7,-0.11,0.289,4.7,-0.037,-0.979,4.7,0.049,-0.262,4.7,0.258,-0.145,4.7,0.368,0.734,4.7,0.587,0.495,4.7,0.807,-0.246,4.7,-0.127,-0.51,4.8,0.1,0.942,4.8,0.545,-0.721,4.8,-0.449,0.817,4.8,-0.254,-0.039,4.8,-0.233,-0.867,4.8,-0.018,-0.422,4.8,0.331,-0.008,4.8,0.533,0.83,4.8,-0.577,0.328,4.8,-0.444,-0.604,4.8,-0.032,-0.661,4.8,0.148,-0.165,4.8,0.163,0.462,4.8,0.187,0.404,4.8,0.219,0.687,4.8,0.228,-0.578,4.8,0.263,-0.427,4.8,0.584,0.296,4.8,-0.592,0.203,4.8,-0.577,-0.352,4.8,-0.372,-0.694,4.8,-0.177,0.208,4.8,-0.137,-0.054,4.8,0.564,0.706,4.8,0.667,0.485,4.8,-0.663,-0.176,4.8,-0.436,-0.022,4.8,-0.132,0.727,4.8,-0.042,-0.539,4.8,0.174,-0.028,4.8,0.573,0.137,4.8,0.599,0.595,4.8,0.675,-0.413,4.8,0.838,0.474,4.8,-0.613,-0.671,4.8,-0.342,-0.38,4.8,-0.278,-0.495,4.8,-0.185,-0.072,4.8,-0.172,0.246,4.8,-0.025,-0.986,4.8,0.011,0.721,4.8,0.064,-0.228,4.8,0.139,-0.264,4.8,0.169,-0.764,4.8,0.549,-0.251,4.8,0.768,-0.617,4.8,0.854,-0.4,4.8,0.861,-0.464,4.8,0.071,-0.248,4.8,0.12,0.027,4.8,0.518,0.463,4.8,-0.396,0.444,4.8,-0.209,-0.305,4.8,-0.19,0.38,4.8,-0.154,0.125,4.8,0.06,0.488,4.8,0.144,-0.557,4.8,0.212,-0.516,4.8,0.495,-0.423,4.8,0.755,0.193,4.8,0.771,-0.248,4.8,0.848,0.074,4.8,-0.907,0.252,4.8,-0.451,-0.375,4.8,-0.297,-0.476,4.8,0.389,-0.088,4.8,0.394,0.673,4.8,0.427,0.298,4.8,0.561,-0.413,4.8,0.583,-0.609,4.8,0.711,0.62,4.8,-0.969,-0.042,4.8,-0.677,0.076,4.8,-0.622,-0.326,4.8,-0.528,-0.423,4.8,-0.205,0.727,4.8,-0.184,0.864,4.8,-0.151,-0.413,4.8,0.245,0.553,4.8,0.313,-0.592,4.8,0.394,-0.526,4.8,0.776,-0.054,4.8,-0.716,-0.437,4.8,-0.216,-0.701,4.8,0.335,0.863,4.8,0.518,0.165,4.8,0.526,0.762,4.8,-0.504,0.618,4.9,-0.114,0.208,4.9,0.067,-0.882,4.9,0.094,0.953,4.9,0.357,-0.46,4.9,0.369,0.534,4.9,0.433,0.499,4.9,0.437,0.654,4.9,0.48,-0.465,4.9,0.637,0.46,4.9,0.669,-0.308,4.9,-0.85,-0.002,4.9,-0.837,-0.279,4.9,-0.441,-0.37,4.9,-0.021,-0.161,4.9,0.285,0.477,4.9,-0.869,0.272,4.9,-0.442,0.268,4.9,-0.245,-0.401,4.9,-0.211,-0.424,4.9,0.269,0.804,4.9,0.296,-0.582,4.9,0.368,0.461,4.9,0.468,0.32,4.9,0.537,0.728,4.9,-0.482,0.405,4.9,-0.188,-0.414,4.9,-0.161,-0.179,4.9,0.097,0.642,4.9,0.223,-0.171,4.9,0.357,-0.461,4.9,0.69,-0.025,4.9,-0.696,0.354,4.9,-0.35,-0.391,4.9,0.089,0.781,4.9,0.24,-0.004,4.9,0.919,0.374,4.9,-0.606,-0.429,4.9,-0.25,0.153,4.9,-0.133,0.959,4.9,0.139,0.292,4.9,0.156,-0.332,4.9,0.16,0.295,4.9,0.395,-0.483,4.9,0.818,0.369,4.9,-0.778,0.447,4.9,-0.053,-0.805,4.9,0.101,-0.017,4.9,0.269,-0.347,4.9,0.432,0.78,4.9,0.468,-0.055,4.9,0.506,0.75,4.9,-0.774,-0.579,4.9,-0.332,-0.104,4.9,-0.324,0.335,4.9,0.087,-0.118,4.9,0.158,-0.153,4.9,0.169,-0.155,4.9,0.179,0.857,4.9,0.313,0.328,4.9,0.436,-0.87,4.9,0.847,-0.387,4.9,0.901,0.226,4.9,-0.679,-0.409,4.9,-0.645,-0.276,4.9,-0.125,0.628,4.9,0.103,-0.283,4.9,0.105,-0.99,4.9,0.19,0.088,4.9,0.272,-0.632,4.9,0.337,-0.139,4.9,-0.399,0.191,5.0,-0.378,-0.708,5.0,-0.368,-0.345,5.0,-0.347,0.227,5.0,-0.333,-0.491,5.0,-0.178,-0.231,5.0,0.172,0.931,5.0,0.189,-0.68,5.0,0.195,-0.179,5.0,0.227,-0.86,5.0,0.943,0.277,5.0,-0.617,-0.528,5.0,-0.509,-0.342,5.0,-0.495,-0.364,5.0,-0.44,-0.88,5.0,-0.163,-0.451,5.0,0.446,-0.171,5.0,0.458,-0.571,5.0,0.501,-0.072,5.0,0.553,0.497,5.0,-0.748,-0.484,5.0,-0.572,0.779,5.0,-0.391,0.403,5.0,-0.303,-0.12,5.0,-0.271,-0.294,5.0,-0.258,-0.61,5.0,0.689,-0.045,5.0,-0.736,0.192,5.0,-0.671,-0.221,5.0,-0.535,-0.786,5.0,0.135,-0.402,5.0,0.263,-0.451,5.0,0.359,0.303,5.0,0.419,0.179,5.0,0.642,-0.501,5.0,0.714,-0.332,5.0,-0.553,-0.585,5.0,-0.462,0.348,5.0,-0.415,-0.503,5.0,-0.405,-0.7,5.0,-0.33,0.356,5.0,-0.168,-0.303,5.0,-0.119,0.645,5.0,0.224,0.62,5.0,0.233,-0.513,5.0,0.29,-0.096,5.0,0.769,-0.412,5.0,-0.433,-0.703,5.0,0.176,-0.714,5.0,0.201,-0.408,5.0,0.227,-0.13,5.0,0.273,-0.301,5.0,0.287,0.021,5.0,0.389,-0.307,5.0,0.43,0.499,5.0,0.575,0.578,5.0,0.801,-0.166,5.0];   // نجوم حقيقية فوق أسوان ٩ مساءً: س، ص، اللمعان
+$('nm1').setAttribute('d',NAME);$('nm2').setAttribute('d',NAME);
+let intro=calm?1:0,opened=0;
+function nameAt(el,k){const w=BOX[2]-BOX[0],b=Math.min(W()*.74,H()*.8,780)/w,big=Math.hypot(W(),H())/2/PT[2]*1.08,z=Math.exp(mix(Math.log(b),Math.log(big),k)),
+  h=(z-b)/(big-b),g=clamp(1-(1/z-1/big)/(1/b-1/big)),cx=mix((BOX[0]+BOX[2])/2,PT[0],g),cy=mix((BOX[1]+BOX[3])/2,PT[1],g);
+  el.setAttribute('transform',`translate(${W()/2} ${H()*.48}) scale(${z}) translate(${-cx} ${-cy})`)}
+const prog=el=>{const b=el.getBoundingClientRect(),h=b.height-H();return h>9?clamp(-b.top/h):null},near=el=>{const b=el.getBoundingClientRect();return b.top<H()&&b.bottom>0};
+const sc=$('stars'),sx=sc.getContext('2d'),stars=[];let sp=0,sw=0,sh=0;
+for(let i=0;i<SKY.length;i+=3)stars.push({x:SKY[i],y:SKY[i+1],m:SKY[i+2],p:Math.random()*6.3,r:Math.random()});
+const glow=(()=>{const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.12,'#ffe4ea');g.addColorStop(.3,'#ff8ba655');g.addColorStop(1,'#ff8ba600');x.fillStyle=g;x.fillRect(0,0,64,64);return o})();
+const goal=LINES.flat(),free0=stars.slice(1,goal.length+140).filter(a=>Math.hypot(a.x,a.y)<.95);
+goal.forEach(([x,y])=>{let b=0,m=9;free0.forEach((q,i)=>{const d=Math.hypot(q.x-x*.8,q.y-y*.8);if(d<m){m=d;b=i}});const q=free0.splice(b,1)[0];q.g=[x,y];(goal.own=goal.own||[]).push(q)});
+function sky(now,p){const w=W(),h=sc.clientHeight;if(sw!=w||sh!=h){sw=w;sh=h;const d=Math.min(2,devicePixelRatio||1);sc.width=w*d;sc.height=h*d;sx.setTransform(d,0,0,d,0,0)}
+  sx.clearRect(0,0,w,h);const e=ease(clamp(p/.42)),R=Math.hypot(w,h)*.56,z=Math.exp(mix(Math.log(16),0,e)),k=clamp((1-1/z)/(1-1/16)),F=stars[0],nw=Math.min(w*.84,h*.95,900),go=clamp((p-.52)/.3),ln=clamp((p-.8)/.12);
+  const at=q=>{let x=w/2+(q.x-F.x*k)*R*z,y=h*.46+(q.y-F.y*k)*R*z,u=0;if(q.g){u=ease(clamp(go*1.5-q.r*.5));x=mix(x,w/2+q.g[0]*nw,u);y=mix(y,h*.43+q.g[1]*nw,u)}return[x,y,u]};
+  for(const q of stars){const[x,y,u]=at(q);q.X=x;q.Y=y;if(x<-40||y<-40||x>w+40||y>h+40)continue;
+    const tw=calm?1:.8+.2*Math.sin(now/500+q.p*5),dim=q.g?1:1-.6*go,b=clamp((5.4-q.m)/5.4,.12,1),s=mix(3+b*b*17,15,u)*(1+Math.log(z)*.55);
+    sx.globalAlpha=clamp((.5+b*.7)*tw*dim+u*.3);sx.drawImage(glow,x-s,y-s,s*2,s*2)}
+  if(ln>0){sx.globalAlpha=.75;sx.strokeStyle='#ffb3c4';sx.lineWidth=1.2;sx.beginPath();let i=0;for(const L of LINES){const own=goal.own.slice(i,i+L.length);i+=L.length;const n=Math.floor(ln*L.length+.001);for(let j=0;j<n;j++){const a=own[j],b=own[(j+1)%L.length];sx.moveTo(a.X,a.Y);sx.lineTo(b.X,b.Y)}}sx.stroke()}
+  sx.globalAlpha=1;$('s1').style.opacity=calm?0:clamp((p-.3)/.08)*(1-clamp((p-.52)/.08));$('s2').style.opacity=calm?1:clamp((p-.66)/.1)}
+const cam={hero:0,end:0};
+requestAnimationFrame(function loop(now){requestAnimationFrame(loop);
+  if(near($('hero'))){const p=prog($('hero'))??0;cam.hero+=(p-cam.hero)*.22;
+    if(opened&&intro<1)intro=clamp((now-opened-550)/1300);
+    const a=clamp((cam.hero-.06)/.86);nameAt($('nm1'),Math.max(a**1.4,(1-intro)**3*.55));$('hp').style.opacity=clamp(1-a*6)*clamp(intro*3-2)}
+  if(near($('sky'))){const p=prog($('sky'))??1;sp+=(p-sp)*.14;sky(now,sp)}
+  if(near($('end'))){const p=prog($('end'))??1;cam.end+=(p-cam.end)*.22;const a=clamp(cam.end/.8);nameAt($('nm2'),(1-a)**1.5);$('ep').style.opacity=clamp((a-.85)*7);if(a>.98&&!cam.fin){cam.fin=1;shower(130)}}
+});
 
 /* بحبك قد إيه */
 const steps=[[0,'قد كده؟'],[.22,'لأ، أكتر'],[.42,'أكتر بكتير'],[.62,'قد الدنيا كلها'],[.82,'لأ، ده أكتر من الدنيا']];
@@ -200,16 +301,21 @@ const much=$('much'),hold=$('hold'),ans=$('ans');
 const say=t=>{if(ans.textContent!=t)ans.textContent=t};
 function grow(now){const dt=Math.min(50,now-last)/1000;last=now;
   v=Math.max(0,Math.min(1,v+(down?dt/4.2:-dt/1.2)));
+  if(down){const o=ph;ph+=dt*(1.15+v*1.5);if(Math.floor(ph)!=Math.floor(o))thump()}
+  const fr=ph%1,env=down&&!calm?Math.exp(-(((fr-.06)/.05)**2))+.6*Math.exp(-(((fr-.3)/.06)**2)):0;
+  hold.style.scale=1+env*.14;much.querySelector('h2').style.scale=1+env*.05;
   const max=Math.hypot(much.clientWidth,much.clientHeight)/144*2.4;
-  const z=size(1+(max-1)*v*v*v);much.classList.toggle('lit',z*7>much.clientHeight*.3);
+  const z=size((1+(max-1)*v*v*v)*(1+env*.1));much.classList.toggle('lit',z*7>much.clientHeight*.3);
   if(down)say(steps.filter(a=>v>=a[0]).pop()[1]);
   if(v>=1){done=true;run=false;much.classList.add('done');hold.innerHTML='';hold.disabled=true;say('بحبك حب مالوش آخر');navigator.vibrate&&navigator.vibrate([60,60,120]);shower(70);return}
   if(!down&&v===0){run=false;return}
   requestAnimationFrame(grow)}
+let ph=0,ac=null;
+function thump(){navigator.vibrate&&navigator.vibrate([55,110,35]);if(!ac)return;[[0,.5],[.2,.3]].forEach(([d,g])=>{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+d;o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);a.gain.setValueAtTime(.001,t);a.gain.exponentialRampToValueAtTime(g,t+.015);a.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+.22)})}
 function size(f){const z=6*f;$('fh').setAttribute('transform',`translate(${much.clientWidth/2} ${much.clientHeight/2}) scale(${z})`);return z}
 size(1);addEventListener('resize',()=>{if(!run&&!done)size(1)});
-const press=()=>{if(done||down)return;down=true;if(!run){run=true;last=performance.now();requestAnimationFrame(grow)}};
-const free=()=>{if(!down||done)return;down=false;say('متسيبيش، لسه مخلصتش')};
+const press=()=>{if(done||down)return;down=true;ph=.98;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}if(!run){run=true;last=performance.now();requestAnimationFrame(grow)}};
+const free=()=>{if(!down||done)return;down=false;navigator.vibrate&&navigator.vibrate(0);say('متسيبيش، لسه مخلصتش')};
 hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);press()};
 hold.onpointerup=hold.onpointercancel=hold.onblur=free;
 hold.oncontextmenu=e=>e.preventDefault();
@@ -264,7 +370,7 @@ mus.onclick=()=>{if(!ready)return;if(pl.getPlayerState()==1)pl.pauseVideo();else
 /* الفتح */
 document.querySelector('main').inert=true;mus.inert=true;
 history.scrollRestoration='manual';
-$('seal').onclick=()=>{want=true;if(ready)pl.playVideo();scrollTo(0,0);$('cover').classList.add('open');document.body.classList.remove('shut');document.querySelector('main').inert=false;mus.inert=false;setTimeout(()=>shower(110),700)};
+$('seal').onclick=()=>{want=true;if(ready)pl.playVideo();scrollTo(0,0);opened=performance.now();$('cover').classList.add('open');document.body.classList.remove('shut');document.querySelector('main').inert=false;mus.inert=false;setTimeout(()=>shower(110),1300)};
 </script>
 </body>
 </html>
