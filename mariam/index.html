@@ -290,8 +290,8 @@ requestAnimationFrame(function loop(now){requestAnimationFrame(loop);
   if(near($('hero'))){const p=prog($('hero'))??0;cam.hero+=(p-cam.hero)*.22;
     if(opened&&intro<1)intro=clamp((now-opened-550)/1300);
     const a=clamp((cam.hero-.06)/.86);nameAt($('nm1'),Math.max(a**1.4,(1-intro)**3*.55));$('hp').style.opacity=clamp(1-a*6)*clamp(intro*3-2)}
-  if(near($('sky'))){const p=prog($('sky'))??1;sp+=(p-sp)*.14;sky(now,sp)}
-  if(near($('end'))){const p=prog($('end'))??1;cam.end+=(p-cam.end)*.22;const a=clamp(cam.end/.8);nameAt($('nm2'),(1-a)**1.5);$('ep').style.opacity=clamp((a-.85)*7);if(a>.98&&!cam.fin){cam.fin=1;shower(130)}}
+  if(near($('sky'))){const p=prog($('sky'))??1;sp=calm?p:sp+(p-sp)*.14;sky(now,sp)}
+  if(near($('end'))){const p=prog($('end'))??1;cam.end=calm?p:cam.end+(p-cam.end)*.22;const a=clamp(cam.end/.8);nameAt($('nm2'),(1-a)**1.5);$('ep').style.opacity=clamp((a-.85)*7);if(a>.98&&!cam.fin){cam.fin=1;shower(130)}}
 });
 
 /* بحبك قد إيه */
